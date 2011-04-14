@@ -30,8 +30,6 @@ Will add something here
 
 There's no way normally to know that two predicates are complementary. By allowing users to define logical rules we can alway emit the most optimized decision tree.
 
-It's important that rules for a particular argument are non-overlapping. 
-
 ## Why stop?
 
 ```clojure
