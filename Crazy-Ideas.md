@@ -1,3 +1,13 @@
+## Hello World!
+
+```clojure
+(defpred pos? pos?)
+(defm fib [n] :guard [(pos? n)]
+  (+ fib (dec n) (fib (- n 2)))
+(defm fib [1] 1)
+(defm fib [0] 0)
+```
+
 ## Order
 
 Could Logos help us determine equivalent terms elegantly?
