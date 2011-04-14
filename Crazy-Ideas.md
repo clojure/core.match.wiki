@@ -33,7 +33,7 @@ There's no way normally to know that two predicates are complementary. By making
 (defpred number? number?)            ;
 (defpred integer? integer?)          ;
 
-(?- even? x :- number? x integer? x) ; anything that is even is an integer
+(?- even? x :- integer? x) ; anything that is even is an integer
 (?- integer? x :- number? x)         ; anything that is an integer is a number
 ```
 
