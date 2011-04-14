@@ -15,7 +15,7 @@ We could use the guard to test the literal to reorder the statements.
 
 Will add something here
 
-## Using rules to optimize predicates
+## Using rules to optimize predicate dispatch
 
 ```clojure
 (?- complement even? odd?)
