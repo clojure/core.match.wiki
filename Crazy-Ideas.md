@@ -57,13 +57,13 @@ Now we can can error-check **defm** - we know what predicates are subsumed.
 
 ```clojure
 (defm gf2
-  ([a] (gf2 (transient! [])))
-  ([[] v] (persistent! v))
-  ([[a & r] v] :guard [(even? a) (integer? a)]
+  ([v1] (gf2 (transient! [])))
+  ([[] v2] (persistent! v2))
+  ([[a & r] v2] :guard [(even? a) (integer? a)]
     (recur r (conj v {:even-int a})))
-  ([[a & r] v] :guard [(odd? a) (float? a)]
+  ([[a & r] v2] :guard [(odd? a) (float? a)]
     (recur r (conj v {:odd-float a})))
-  ([[a & r] v]
-    (recur r v))
-  :where [(vector? v)])
+  ([[a & r] v2]
+    (recur r v2))
+  :where [(vector? v1) (vector? v2)])
 ```
