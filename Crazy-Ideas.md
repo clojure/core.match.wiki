@@ -57,7 +57,7 @@ Now we can can error-check **defm** - we know what predicates are subsumed.
 
 ```clojure
 (defm gf2
-  ([v1] (gf2 (transient! [])))
+  ([v1] (gf2 (transient [])))
   ([[] v2] (persistent! v2))
   ([[a & r] v2] :guard [(even? a) (integer? a)]
     (recur r (conj v {:even-int a})))
