@@ -11,10 +11,6 @@ Perhaps that's what Rich Hickey meant about implication? We don't want to pay fo
 
 We could use the guard to test the literal to reorder the statements. Guards are not functions. They are predicates that **must be declared**. This simplifies a lot of things. Undeclared predicates will raise an error.
 
-## Redundancy
-
-Will add something here
-
 ## Using rules to optimize predicate dispatch
 
 ```clojure
