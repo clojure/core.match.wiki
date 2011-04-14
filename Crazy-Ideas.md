@@ -28,7 +28,7 @@ Will add something here
   ([(A. x) b] :guard [(odd? x)]))
 ```
 
-There's no way normally to know that two predicates are complementary. By allowing users to define logical rules we can alway emit the most optimized decision tree.
+There's no way normally to know that two predicates are complementary. By making users to define their predicates we get correctness and the most efficient decision tree.
 
 ## Why stop?
 
@@ -41,7 +41,7 @@ There's no way normally to know that two predicates are complementary. By allowi
 (?- integer? x :- number? x)         ; anything that is an integer is a number
 ```
 
-Now we can can error check **defm**, we know what predicates are subsumed. Like type hints these can be purely optional, but you'll want to use them for correctness with the added benefit that very optimized decision trees can be produced.
+Now we can can error-check **defm** - we know what predicates are subsumed.
 
 ## Expressiveness + Correctness + Performance
 
