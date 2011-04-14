@@ -56,13 +56,14 @@ Now we can can error-check **defm** - we know what predicates are subsumed.
 ## Expressiveness + Correctness + Performance
 
 ```clojure
+(defpred div3? (fn [n] (= (mod n 3) 0))
 (defm gf2
   ([v1] (gf2 (transient [])))
   ([[] v2] (persistent! v2))
-  ([[a & r] v2] :guard [(even? a) (integer? a)]
-    (recur r (conj v {:even-int a})))
-  ([[a & r] v2] :guard [(odd? a) (float? a)]
-    (recur r (conj v {:odd-float a})))
+  ([[a & r] v2] :guard [(even? a)]
+    (recur r (conj v {:even a})))
+  ([[a & r] v2] :guard [(odd? a) (div3? a)]
+    (recur r (conj v {:odd-div3 a})))
   ([[a & r] v2]
     (recur r v2))
   :where [(vector? v1) (vector? v2)])
