@@ -43,7 +43,7 @@ There's no way normally to know that two predicates are complementary. By allowi
 
 Now we can can error check **defm**, we know what predicates are subsumed. Like type hints these can be purely optional, but you'll want to use them for correctness with the added benefit that very optimized decision trees can be produced.
 
-## Expressiveness
+## Expressiveness + Correctness + Performance
 
 ```clojure
 (defm gf2
