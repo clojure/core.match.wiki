@@ -52,8 +52,8 @@ Now we can can error check **defm**, we know what predicates are subsumed. Like 
   ([[a & r] v] :guard [(even? a) (integer? a)]
     (recur r (conj v {:even-int a})))
   ([[a & r] v] :guard [(odd? a) (float? a)]
-    (recur r (conj v {:odd-float a}))
-  :where [(vector? v)])
+    (recur r (conj v {:odd-float a})))
   ([[a & r] v]
-    (recur r v)))
+    (recur r v))
+  :where [(vector? v)])
 ```
