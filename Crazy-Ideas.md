@@ -29,12 +29,12 @@ There's no way normally to know that two predicates are complementary. By making
 ## Why stop?
 
 ```clojure
-(defpred even? even?)                ; declare the predicate even? maps to even? fn
-(defpred number? number?)            ;
-(defpred integer? integer?)          ;
+(defpred even? even?)       ; declare the predicate even? maps to even? fn
+(defpred number? number?)   ;
+(defpred integer? integer?) ;
 
-(?- even? x :- integer? x) ; anything that is even is an integer
-(?- integer? x :- number? x)         ; anything that is an integer is a number
+(?- even? x :- integer? x)   ; anything that is even is an integer
+(?- integer? x :- number? x) ; anything that is an integer is a number
 ```
 
 Now we can can error-check **defm** - we know what predicates are subsumed.
