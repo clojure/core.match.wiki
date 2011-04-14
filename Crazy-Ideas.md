@@ -31,3 +31,13 @@ Will add something here
 There's no way normally to know that two predicates are complementary. By allowing users to define logical rules we can alway emit the most optimized decision tree.
 
 It's important that rules for a particular argument are non-overlapping. 
+
+## Why stop?
+
+```clojure
+(defpred even? even?)                ; declare the predicate even? maps to even? fn
+(defpred number? number?)            ;
+(defpred integer? integer?)          ;
+(?- even? x :- number? x integer? x) ; anything that is even is an integer
+(?- integer? x :- number?)           ; anything that is an integer is a number
+```
