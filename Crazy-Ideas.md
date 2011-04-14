@@ -41,3 +41,4 @@ It's important that rules for a particular argument are non-overlapping.
 (?- even? x :- number? x integer? x) ; anything that is even is an integer
 (?- integer? x :- number?)           ; anything that is an integer is a number
 ```
+Now we can can error check **defm**, we know what predicates are subsumed. Like type hints these can be purely optional, but you'll want to use them for correctness with the added benefit that very optimized decision trees can be produced.
