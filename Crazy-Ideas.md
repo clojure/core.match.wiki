@@ -1,3 +1,7 @@
+## Note
+
+None of these things are implement. This is a sketchbook of what I'm thinking about implementing.
+
 ## Hello World!
 
 ```clojure
