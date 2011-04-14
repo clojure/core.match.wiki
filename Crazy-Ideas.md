@@ -1,4 +1,4 @@
-h1. Order
+# Order
 
 Could Logos help us determine equivalent terms elegantly?
 Perhaps that's what Rich Hickey meant about implication? We don't want to pay for a runtime logic engine though. For example, the following in Standard ML would be problematic.
@@ -11,11 +11,11 @@ Perhaps that's what Rich Hickey meant about implication? We don't want to pay fo
 
 We could use the guard to test the literal to reorder the statements.
 
-h1. Redundancy
+# Redundancy
 
 Will add something here
 
-h1. Using rules to optimize predicates
+# Using rules to optimize predicates
 
 ```clojure
 (?- complement even? odd?)
