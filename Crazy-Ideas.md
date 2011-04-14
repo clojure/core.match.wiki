@@ -1,6 +1,6 @@
 ## Note
 
-None of these things are implement. This is a sketchbook of what I'm thinking about implementing.
+None of these things are implemented. This is a sketchbook of what I'm thinking about implementing. Logos will make some of these things easier.
 
 ## Hello World!
 
