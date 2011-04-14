@@ -29,7 +29,6 @@ We could use the guard to test the literal to reorder the statements. Guards are
 
 ```clojure
 (?- complement even? odd?)
-(?- complement odd? even?)
 
 (defm record-match [a b]
   ([(A. 0) 1])
