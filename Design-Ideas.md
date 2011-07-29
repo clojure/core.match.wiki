@@ -2,6 +2,8 @@
 
 ## Seqs
 
+## Or Patterns
+
 ## Types
 
 ## Records
