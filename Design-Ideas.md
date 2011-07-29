@@ -12,4 +12,4 @@
 
 ## Structural sharing & dealing with recur
 
-## Integrating core logic
+## Integrating core.logic
