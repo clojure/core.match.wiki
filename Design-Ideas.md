@@ -1,15 +1,15 @@
-# Literals
+## Literals
 
-# Seqs
+## Seqs
 
-# Types
+## Types
 
-# Records
+## Records
 
-# Guards
+## Guards
 
-# Java Classes
+## Java Classes
 
-# Structural sharing & dealing with recur
+## Structural sharing & dealing with recur
 
 # integrating core logic
