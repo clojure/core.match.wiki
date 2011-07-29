@@ -26,6 +26,8 @@
 ;=> 4
 ```
 
+## Maps
+
 ## Or Patterns
 
 ## Types
