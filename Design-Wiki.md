@@ -61,7 +61,7 @@ occurrence in the switch node.
 
 ## Vectors
 
-Vectors support random access, there's no reason to not use the full power of lazy-pattern matching semantics on them. Optimization tho so low priority.
+Vectors support random access, there's no reason to not use the full power of lazy pattern matching semantics on them. However this is an optimization, so low priority.
 
 ## Maximal sharing & dealing with recur
 
