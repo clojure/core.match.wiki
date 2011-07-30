@@ -2,6 +2,14 @@ These are design notes roughly in the order that we would like to deal with the 
 
 ## Literals
 
+If patterns stored their occurrence then we could recursively apply to-clj.
+
+```clojure
+(LiteralPattern. true 'y) ; -> (= y true)
+(SeqPattern. foo 'x)      ; -> (seq? x)
+(VectorPattern. foo 'x)   ; -> (vector? x)
+```
+
 ## Seqs
 ### Syntax
 
@@ -50,6 +58,10 @@ occurrence in the switch node.
                   (let [x0 (first x)
                         x (rest x)]))}
 ```
+
+## Vectors
+
+Vectors support random access, there's no reason to not use the full power of lazy-pattern matching semantics on them. Optimization tho so low priority.
 
 ## Maximal sharing & dealing with recur
 
