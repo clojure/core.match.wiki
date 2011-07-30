@@ -69,7 +69,27 @@ I think we need to solve the maximal sharing issue sooner rather than later as t
 
 What's our strategy to "collapse" tests together? Maranget's paper suggests implementing maximal sharing via hash-consing. [Type-Safe Modular Hash-Consing](http://www.lri.fr/~filliatr/ftp/publis/hash-consing2.pdf)
 
-As far dealing with recur in the presence of maximal sharing I'm leaning towards assigning values into atoms. The performance hit seems acceptable. Definitely open to better ideas. 
+As far dealing with recur in the presence of maximal sharing I'm leaning towards assigning values into atoms. The performance hit seems acceptable. Definitely open to better ideas.
+
+For example of where maximal sharing comes into play consider:
+
+```clojure
+(match [x y]
+       [[1 2 3] 4] :a0
+       [[1 2 3] 5] :a1)
+```
+
+Imagine that the algorithm decides that y is the first column to test. We then have a switch node on y with multiway test for it's value - 4 or 5.
+
+```clojure
+(cond
+  (= y 4) ...
+  (= y 5) ...)
+```
+
+Now we'll see code duplication in both branches for testing x. Maximal sharing would avoid this.
+
+## Named Wildcards (new bindings)
 
 ## Maps
 
