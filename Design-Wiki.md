@@ -79,7 +79,7 @@ For example of where maximal sharing comes into play consider:
        [[1 2 3] 5] :a1)
 ```
 
-Imagine that the algorithm decides that y is the first column to test. We then have a switch node on y with multiway test for it's value - 4 or 5.
+Imagine that the algorithm decides that y is the first column to test. We then have a switch node on y with multiway test for its value - 4 or 5.
 
 ```clojure
 (cond
