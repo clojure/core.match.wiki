@@ -35,7 +35,7 @@
 ```
 
 This new matrix should have a constraint that enforces left right order until the
-vector occurrences are cleared. Simple way, we could put metadata on the seq
+seq occurrences are cleared. Simple way, we could put metadata on the seq
 occurence symbols ^:seq-occurrence, if the first occurrence has this metadata
 we always specialize the first column.
 
