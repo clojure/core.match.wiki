@@ -1,6 +1,6 @@
 ## Note
 
-None of these things are implemented. This is a sketchbook of what I'm thinking about implementing. Logos will make some of these things easier.
+None of these things are implemented. This is a sketchbook of what I'm thinking about implementing. core.logic will make some of these things easier.
 
 ## Hello World!
 
@@ -14,7 +14,7 @@ None of these things are implemented. This is a sketchbook of what I'm thinking 
 
 ## Order
 
-Could Logos help us determine equivalent terms elegantly?
+Could core.logic help us determine equivalent terms elegantly?
 Perhaps that's what Rich Hickey meant about implication? We don't want to pay for a runtime logic engine though. For example, the following in Standard ML would be problematic.
 
 ```clojure
