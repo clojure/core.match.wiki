@@ -57,6 +57,8 @@ I think we need to solve the maximal sharing issue sooner rather than later as t
 
 What's our strategy to "collapse" tests together? Maranget's paper suggests implementing maximal sharing via hash-consing. [Type-Safe Modular Hash-Consing](http://www.lri.fr/~filliatr/ftp/publis/hash-consing2.pdf)
 
+As far dealing with recur in the presence of maximal sharing I'm leaning towards assigning values into atoms. The performance hit seems acceptable. Definitely open to better ideas. 
+
 ## Maps
 
 ## Or Patterns
