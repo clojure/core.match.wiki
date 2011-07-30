@@ -1,3 +1,5 @@
+These are design notes roughly in the order that we would like to deal with the challenges.
+
 ## Literals
 
 ## Seqs
@@ -49,6 +51,8 @@ occurrence in the switch node.
                         x (rest x)]))}
 ```
 
+## Structural sharing & dealing with recur
+
 ## Maps
 
 ## Or Patterns
@@ -60,7 +64,5 @@ occurrence in the switch node.
 ## Guards
 
 ## Java Classes
-
-## Structural sharing & dealing with recur
 
 ## Integrating core.logic
