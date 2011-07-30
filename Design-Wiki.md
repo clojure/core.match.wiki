@@ -27,7 +27,7 @@
 ```
 
 ```clojure
-(def matrix (build-matrix [x y z]                                                                                                                                                                                                                 
+(def matrix (build-matrix [x y z]
                           [[1 2] 3 4] 1))
 (specialize matrix [1 2])
 ;; should produce a new matrix with a row that looks like
