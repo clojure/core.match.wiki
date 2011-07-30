@@ -51,7 +51,11 @@ occurrence in the switch node.
                         x (rest x)]))}
 ```
 
-## Structural sharing & dealing with recur
+## Maximal sharing & dealing with recur
+
+I think we need to solve the maximal sharing issue sooner rather than later as this effects compilation to SwitchNodes. At the moment we naively compute the decision tree of SwitchNodes. This means that when we compile to Clojure source we'll produce a very large amount of code. 
+
+What's our strategy to "collapse" tests together? Maranget's paper suggests implementing maximal sharing via hash-consing. [Type-Safe Modular Hash-Consing](http://www.lri.fr/~filliatr/ftp/publis/hash-consing2.pdf)
 
 ## Maps
 
