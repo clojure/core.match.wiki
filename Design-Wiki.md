@@ -31,7 +31,7 @@
                           [[1 2] 3 4] 1))
 (specialize matrix [1 2])
 ;; should produce a new matrix with a row that looks like
-;; [1 2 nil 3 4] :occurrences [x0 x1 xr y z]                                                                                                                                                                                                          
+;; [1 2 nil 3 4] :occurrences [x0 x1 xr y z]
 ```
 
 This new matrix should have a constraint that enforces left right order until the
