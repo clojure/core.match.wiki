@@ -94,6 +94,28 @@ Now we'll see code duplication in both branches for testing x. Maximal sharing w
 
 ## Maps
 
+```clojure
+(match [x]
+       [{:a 'foo :only [:a]} ] :a0
+       [{:a 'foo} ] :a1
+       [{:a 'foo :b 'bar} ] :a2
+       [{:a 'bar :b 'foo} ] :a3)
+```
+
+```clojure
+({:a 'foo} 1)
+;=> :a0
+
+({:a 'foo :bar 'wob})
+;=> :a1
+
+({:a 'foo :b 'bar})
+;=> :a2
+
+({:a 'bar :b 'foo})
+;=> :a3
+```
+
 ## Or Patterns
 
 ## Types
