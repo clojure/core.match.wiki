@@ -154,6 +154,19 @@ ___
 
 ## Guards
 
+Will come later...
+
+## Using local scope
+
+To come...
+
+```clojure
+(let [x 1] 
+  (match [y] 
+         [x] 1))
+;=> 1
+```
+
 ## Java Classes
 
 ## Integrating core.logic
