@@ -92,6 +92,36 @@ Now we'll see code duplication in both branches for testing x. Maximal sharing w
 
 ## Named Wildcards (new bindings)
 
+```clojure
+(defn simple-binding [x]
+   (match [x]
+          [b] b))
+```
+
+```clojure
+(simple-binding 1)
+;=> 1
+```
+
+___
+
+```clojure
+(defn seq-binding [x]
+   (match [x]
+          [[1 _ b]] b))
+          [[b]] b))
+```
+
+```clojure
+(seq-binding [1 2 3])
+;=> 3
+
+(seq-binding [4])
+;=> 4
+
+```
+
+
 ## Maps
 
 ```clojure
