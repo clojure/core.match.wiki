@@ -1,14 +1,14 @@
 These are design notes roughly in the order that we would like to deal with the challenges.
 
-## Literals
+## Patterns
 
-If patterns stored their occurrence then we could recursively apply to-clj.
+Patterns can compile themselves into the required test.
 
 ```clojure
-(LiteralPattern. true 'y)    ; -> (= y true)
-(SeqPattern. foo 'x)         ; -> (seq? x)
-(VectorPattern. foo 'x)      ; -> (vector? x)
-(PredicatePattern. even? 'x) ; -> (even? x)
+(LiteralPattern. true)    ; -> (= y true)
+(SeqPattern. foo)         ; -> (seq? x)
+(VectorPattern. foo)      ; -> (vector? x)
+(PredicatePattern. even?) ; -> (even? x)
 ```
 
 ## Seqs
