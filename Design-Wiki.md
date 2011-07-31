@@ -125,24 +125,25 @@ ___
 ## Maps
 
 ```clojure
-(match [x]
-       [{:a 'foo :only [:a]} ] :a0
-       [{:a 'foo} ] :a1
-       [{:a 'foo :b 'bar} ] :a2
-       [{:a 'bar :b 'foo} ] :a3)
+(defn map-match [x]
+   (match [x]
+          [{:a 'foo :only [:a]} ] :a0
+          [{:a 'foo} ] :a1
+          [{:a 'foo :b 'bar} ] :a2
+          [{:a 'bar :b 'foo} ] :a3)
 ```
 
 ```clojure
-({:a 'foo} 1)
+(map-match {:a 'foo} 1)
 ;=> :a0
 
-({:a 'foo :bar 'wob})
+(map-match {:a 'foo :bar 'wob})
 ;=> :a1
 
-({:a 'foo :b 'bar})
+(map-match {:a 'foo :b 'bar})
 ;=> :a2
 
-({:a 'bar :b 'foo})
+(map-match {:a 'bar :b 'foo})
 ;=> :a3
 ```
 
