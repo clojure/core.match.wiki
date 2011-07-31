@@ -135,10 +135,10 @@ You should be allowed to write the above pattern match and similar patterns like
 ```clojure
 (defn map-match [x]
    (match [x]
-          [{:a 'foo :only [:a]} ] :a0
-          [{:a 'foo} ] :a1
-          [{:a 'foo :b 'bar} ] :a2
-          [{:a 'bar :b 'foo} ] :a3)
+          [{:a 'foo :only [:a]}] :a0
+          [{:a 'foo}] :a1
+          [{:a 'foo :b 'bar}] :a2
+          [{:a 'bar :b 'foo}] :a3)
 ```
 
 ```clojure
