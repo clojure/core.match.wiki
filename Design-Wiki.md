@@ -121,6 +121,14 @@ ___
 
 ```
 
+You should be allowed to write the above pattern match and similar patterns like so:
+
+```clojure
+(defn seq-binding [x]
+   (match x
+          [1 _ b] b))
+          [b] b))
+```
 
 ## Maps
 
