@@ -28,10 +28,10 @@ If patterns stored their occurrence then we could recursively apply to-clj.
 ;=> 1
 
 (match-seq [1])
-;=> 2 or 4
+;=> 2
 
 (match-seq [1 2])
-;=> 3 or 4
+;=> 3
 
 (match-seq [1 2 3])
 ;=> 4
