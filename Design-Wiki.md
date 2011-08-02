@@ -156,6 +156,42 @@ You should be allowed to write the above pattern match and similar patterns like
 ;=> :a3
 ```
 
+Say we have the following match expression:
+
+```clojure
+(match x
+   {1 :a _ :b} :a0
+   {_ :a 1 :c} :a1)
+```
+
+This should expand out into a pattern matrix that looks like the following:
+
+```clojure
+ k0 k1 k2 
+[1  _  _ ] :a0
+[_  _  1 ] :a1
+```
+
+The occurrences will have the appropriate binding expression attached to them via metadata.
+
+Consider the case of only:
+
+```clojure
+(match x
+   {1 :a _ :b :only [:a :b]} :a0
+   {_ :a 1 :c :only [:a :c]} :a1)
+```
+
+Then the following where % represents the crash pattern:
+
+```clojure
+ k0 k1 k2
+[1  _  % ]
+[1  %  _ ]
+```
+
+The crash pattern will hold the constraint. crash-pattern should in general cause a column to be tested only after columns without crash-patterns have been tested first.
+
 ## Maximal sharing & dealing with recur
 
 I think we need to solve the maximal sharing issue sooner rather than later as this effects compilation to SwitchNodes. At the moment we naively compute the decision tree of SwitchNodes. This means that when we compile to Clojure source we'll produce a very large amount of code. 
