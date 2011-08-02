@@ -11,12 +11,31 @@ Patterns can compile themselves into the required test.
 (PredicatePattern. even?) ; -> (even? x)
 ```
 
+## Local bindings
+
+Quoted symbols are simply symbols, otherwise they are scoped.
+
+```clojure
+(let [y "a"
+      x "a"] 
+  (match [y] 
+         [x] 1)) ;;; x is scoped
+;=> 1
+```
+
+```clojure
+(let [y 'x] 
+  (match [y] 
+         ['x] 1)) ;; 'x is 'x
+;=> 1
+```
+
+
 ## Seqs
 ### Syntax
 
 ```clojure
-(defn match-seq [x]
-  (match [x]
+(defmatch match-seq [x]
          [[]]         1
          [[1]]        2 
          [[1 _]]      3
@@ -93,8 +112,7 @@ Now we'll see code duplication in both branches for testing x. Maximal sharing w
 ## Named Wildcards (new bindings)
 
 ```clojure
-(defn simple-binding [x]
-   (match [x]
+(defmatch simple-binding [x]
           [b] b))
 ```
 
@@ -106,8 +124,7 @@ Now we'll see code duplication in both branches for testing x. Maximal sharing w
 ___
 
 ```clojure
-(defn seq-binding [x]
-   (match [x]
+(defmatch seq-binding [x]
           [[1 _ b]] b))
           [[b]] b))
 ```
@@ -124,8 +141,7 @@ ___
 You should be allowed to write the above pattern match and similar patterns like so:
 
 ```clojure
-(defn seq-binding [x]
-   (match x
+(defmatch seq-binding [x]
           [1 _ b] b))
           [b] b))
 ```
@@ -133,8 +149,7 @@ You should be allowed to write the above pattern match and similar patterns like
 ## Maps
 
 ```clojure
-(defn map-match [x]
-   (match [x]
+(defmatch map-match [x]
           [{:a 'foo :only [:a]}] :a0
           [{:a 'foo}] :a1
           [{:a 'foo :b 'bar}] :a2
@@ -165,24 +180,6 @@ You should be allowed to write the above pattern match and similar patterns like
 
 Will come later...
 
-## Local bindings
-
-Quoted symbols are simply symbols, otherwise they are scoped.
-
-```clojure
-(let [y "a"
-      x "a"] 
-  (match [y] 
-         [x] 1)) ;;; x is scoped
-;=> 1
-```
-
-```clojure
-(let [y 'x] 
-  (match [y] 
-         ['x] 1)) ;; 'x is 'x
-;=> 1
-```
 
 
 ## Java Classes
