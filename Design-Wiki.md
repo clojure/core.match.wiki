@@ -13,7 +13,7 @@ Patterns can compile themselves into the required test.
 
 ## Local bindings
 
-Quoted symbols are simply symbols, otherwise they are scoped.
+Quoted symbols are simply symbols, unquoted symbols are scoped.
 
 ```clojure
 (let [y "a"
