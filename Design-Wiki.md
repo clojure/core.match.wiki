@@ -165,16 +165,25 @@ You should be allowed to write the above pattern match and similar patterns like
 
 Will come later...
 
-## Using local scope
+## Local bindings
 
-To come...
+Quoted symbols are simply symbols, otherwise they are scoped.
 
 ```clojure
-(let [x 1] 
+(let [y "a"
+      x "a"] 
   (match [y] 
-         [x] 1))
+         [x] 1)) ;;; x is scoped
 ;=> 1
 ```
+
+```clojure
+(let [y 'x] 
+  (match [y] 
+         ['x] 1)) ;; 'x is 'x
+;=> 1
+```
+
 
 ## Java Classes
 
