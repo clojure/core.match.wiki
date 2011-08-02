@@ -35,11 +35,12 @@ Quoted symbols are simply symbols, unquoted symbols are scoped.
 ### Syntax
 
 ```clojure
-(defmatch match-seq [x]
-         [[]]         1
-         [[1]]        2 
-         [[1 _]]      3
-         [[1 & _]] 4))
+(defn match-seq [x]
+  (match [x]
+         [()]         1
+         [(1)]        2 
+         [(1 _)]      3
+         [(1 & _)] 4))
 ```
 
 ```clojure
@@ -58,11 +59,10 @@ Quoted symbols are simply symbols, unquoted symbols are scoped.
 
 ```clojure
 (def matrix (build-matrix [x y z]
-                          [[1 2] 3 4] 1))
-(specialize matrix [1 2])
+                          [(1 2) 3 4] 1))
+(specialize matrix (seq-pattern '(1 2)))
 ;; should produce a new matrix with a row that looks like
 ;; [1 2 <crash> 3 4] :occurrences [x0 x1 xr y z]
-```
 
 This new matrix should have a constraint that enforces left right order until the
 seq occurrences are cleared. Simple way, we could put metadata on the seq
@@ -81,7 +81,19 @@ occurrence in the switch node.
 
 ## Vectors
 
-Vectors support random access, there's no reason to not use the full power of lazy pattern matching semantics on them. However this is an optimization, so low priority.
+Vectors support random access, there's no reason to not use the full power of lazy pattern matching semantics on them.
+
+```clojure
+(defn match-seq [x]
+  (match [x]
+         [[]]         1
+         [[1]]        2 
+         [[1 _]]      3
+         [[1 & _]] 4))
+```
+
+Note that seq patterns and vector pattern can work with either datatype, but using the correct datatype will deliver considerable performance advantages.
+
 
 ## Maximal sharing & dealing with recur
 
