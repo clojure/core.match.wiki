@@ -182,12 +182,12 @@ Consider the case of only:
    {_ :a 1 :c :only [:a :c]} :a1)
 ```
 
-Then the following where % represents the crash pattern:
+Then we have the following pattern matrix where % represents the crash pattern:
 
 ```clojure
  k0 k1 k2
-[1  _  % ]
-[1  %  _ ]
+[1  _  % ] :a0
+[1  %  _ ] :a1
 ```
 
 The crash pattern will hold the constraint. crash-pattern should in general cause a column to be tested only after columns without crash-patterns have been tested first.
