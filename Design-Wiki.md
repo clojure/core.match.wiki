@@ -20,7 +20,7 @@ Patterns can compile themselves into the required test.
          [[]]         1
          [[1]]        2 
          [[1 _]]      3
-         [[1 & rest]] 4))
+         [[1 & _]] 4))
 ```
 
 ```clojure
