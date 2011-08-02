@@ -95,33 +95,6 @@ Vectors support random access, there's no reason to not use the full power of la
 
 Note that seq patterns and vector pattern can work with either datatype, but using the correct datatype will deliver considerable performance advantages.
 
-
-## Maximal sharing & dealing with recur
-
-I think we need to solve the maximal sharing issue sooner rather than later as this effects compilation to SwitchNodes. At the moment we naively compute the decision tree of SwitchNodes. This means that when we compile to Clojure source we'll produce a very large amount of code. 
-
-What's our strategy to "collapse" tests together? Maranget's paper suggests implementing maximal sharing via hash-consing. [Type-Safe Modular Hash-Consing](http://www.lri.fr/~filliatr/ftp/publis/hash-consing2.pdf)
-
-As far dealing with recur in the presence of maximal sharing I'm leaning towards assigning values into atoms. The performance hit seems acceptable. Definitely open to better ideas.
-
-For example of where maximal sharing comes into play consider:
-
-```clojure
-(match [x y]
-       [[1 2 3] 4] :a0
-       [[1 2 3] 5] :a1)
-```
-
-Imagine that the algorithm decides that y is the first column to test. We then have a switch node on y with multiway test for its value - 4 or 5.
-
-```clojure
-(cond
-  (= y 4) ...
-  (= y 5) ...)
-```
-
-Now we'll see code duplication in both branches for testing x. Maximal sharing would avoid this.
-
 ## Named Wildcards (new bindings)
 
 ```clojure
@@ -182,6 +155,32 @@ You should be allowed to write the above pattern match and similar patterns like
 (map-match {:a 'bar :b 'foo})
 ;=> :a3
 ```
+
+## Maximal sharing & dealing with recur
+
+I think we need to solve the maximal sharing issue sooner rather than later as this effects compilation to SwitchNodes. At the moment we naively compute the decision tree of SwitchNodes. This means that when we compile to Clojure source we'll produce a very large amount of code. 
+
+What's our strategy to "collapse" tests together? Maranget's paper suggests implementing maximal sharing via hash-consing. [Type-Safe Modular Hash-Consing](http://www.lri.fr/~filliatr/ftp/publis/hash-consing2.pdf)
+
+As far dealing with recur in the presence of maximal sharing I'm leaning towards assigning values into atoms. The performance hit seems acceptable. Definitely open to better ideas.
+
+For example of where maximal sharing comes into play consider:
+
+```clojure
+(match [x y]
+       [[1 2 3] 4] :a0
+       [[1 2 3] 5] :a1)
+```
+
+Imagine that the algorithm decides that y is the first column to test. We then have a switch node on y with multiway test for its value - 4 or 5.
+
+```clojure
+(cond
+  (= y 4) ...
+  (= y 5) ...)
+```
+
+Now we'll see code duplication in both branches for testing x. Maximal sharing would avoid this.
 
 ## Or Patterns
 
