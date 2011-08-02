@@ -63,6 +63,7 @@ Quoted symbols are simply symbols, unquoted symbols are scoped.
 (specialize matrix (seq-pattern '(1 2)))
 ;; should produce a new matrix with a row that looks like
 ;; [1 2 <crash> 3 4] :occurrences [x0 x1 xr y z]
+```
 
 This new matrix should have a constraint that enforces left right order until the
 seq occurrences are cleared. Simple way, we could put metadata on the seq
