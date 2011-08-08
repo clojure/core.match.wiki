@@ -95,6 +95,32 @@ Vectors support random access, there's no reason to not use the full power of la
 
 Note that seq patterns and vector pattern can work with either datatype, but using the correct datatype will deliver considerable performance advantages.
 
+## Rest Patterns
+
+Exploring how to implement rest pattern has shown that we should probably re-assess our current approach to seq pattern matching. It will actually make things considerably simpler. The basic problem is that we were considering seq a multi-arity constructor instead of a always of the form <code>(cons x seq)</code>.
+
+This change means that we should carefully consider what rest pattern means when used with vectors. It seems like the constructor here is <code>(concat vector seq)</code>. We can pattern match using lazy evaluation semantics for everything up to the first rest pattern. We can use subvec.
+
+```clojure
+[1 2 3 4 5 & rest]
+[1 2 3 4 6 & rest]
+[1 2 & rest]
+```
+
+Then the pattern matrix might expand like this:
+
+```clojure
+[[1 2] [3 4 5 & rest]]
+[[1 2] [3 4 6 & rest]]
+[[1 2] rest]
+;; =>
+[[1 2] [3 4 5] rest]
+[[1 2] [3 4 5] rest]
+[[1 2] rest]
+```
+
+This approach seems interesting.
+
 ## Named Wildcards (new bindings)
 
 ```clojure
