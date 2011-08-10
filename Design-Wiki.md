@@ -282,4 +282,6 @@ This is really the static versus dynamic problem. Currently everything we're doi
 
 If we do have a runtime DAG we'll need to consider how many of the pattern matching concepts translate. In particular *new bindings*. This seems to mean that we'll need to push an environment around that has very efficient lookup times.
 
+Seems like the DAG and the binding environment should be implemented in terms of Java Object arrays. MethodImplCache is probably a good place to look for inspiration.
+
 ## Integrating core.logic
