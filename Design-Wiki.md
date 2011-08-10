@@ -252,7 +252,11 @@ Now we'll see code duplication in both branches for testing x. Maximal sharing w
 
 ## Guards
 
-Will come later...
+### Other languages
+
+http://adam.chlipala.net/mlcomp/
+http://learnyousomeerlang.com/syntax-in-functions
+http://learnyouahaskell.com/syntax-in-functions
 
 
 
