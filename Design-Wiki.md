@@ -87,10 +87,10 @@ Vectors support random access, there's no reason to not use the full power of la
 ```clojure
 (defn match-seq [x]
   (match [x]
-         [[]]         1
-         [[1]]        2 
-         [[1 _]]      3
-         [[1 & _]] 4))
+         [ [] ]         1
+         [ [1] ]        2 
+         [ [1 _] ]      3
+         [ [1 & _] ] 4))
 ```
 
 Note that seq patterns and vector pattern can work with either datatype, but using the correct datatype will deliver considerable performance advantages.
@@ -137,8 +137,8 @@ ___
 
 ```clojure
 (defmatch seq-binding [x]
-          [[1 _ b]] b))
-          [[b]] b))
+          [ [1 _ b] ] b))
+          [ [b] ] b))
 ```
 
 ```clojure
@@ -230,8 +230,8 @@ For example of where maximal sharing comes into play consider:
 
 ```clojure
 (match [x y]
-       [[1 2 3] 4] :a0
-       [[1 2 3] 5] :a1)
+       [ [1 2 3] 4] :a0
+       [ [1 2 3] 5] :a1)
 ```
 
 Imagine that the algorithm decides that y is the first column to test. We then have a switch node on y with multiway test for its value - 4 or 5.
@@ -250,13 +250,13 @@ Syntax proposal: or patterns are wrapped in an extra pair of parenthesis.
 
 ```clojure
 (match [x]
-       [[10]] :a0    ;; normal row
-       ([[1]]
-        [[4]] 
-        [[2]] :a1)   ;; or'ed row
-       ([[2]]
-        [[5]] 
-        [[3]] :a2))  ;; or'ed row
+       [ [10] ] :a0    ;; normal row
+       ([ [1] ]
+        [ [4] ] 
+        [ [2] ] :a1)   ;; or'ed row
+       ([ [2] ]
+        [ [5] ] 
+        [ [3] ] :a2))  ;; or'ed row
 ```
 
 ## Guards
@@ -265,9 +265,9 @@ Syntax Proposal: wrap row in parenthesis, and add :guard and vector of guards
 
 ```clojure
 (match [x]
-       [[(1 :as m) (2 :as e)]] :a0                ;; normal row
-       ([[(1 :as m) (2 :as e)]] :guard [(even? m)
-                                        (odd? m)]
+       [ [(1 :as m) (2 :as e)] ]  :a0                ;; normal row
+       ([ [(1 :as m) (2 :as e)] ] :guard [(even? m)
+                                          (odd? m)]
         :a1)                                      ;; row with guards
 ```
 
@@ -283,21 +283,21 @@ http://learnyouahaskell.com/syntax-in-functions
 
 ```clojure
 (match [x]
-       [[(1 :as m) (2 :as e)]] :a0                 ;; normal row
-       ([[(1 :as m) (2 :as e)]] :guard [(even? m)
-                                        (odd? m)]
+       [ [(1 :as m) (2 :as e)] ] :a0                 ;; normal row
+       ([ [(1 :as m) (2 :as e)] ] :guard [(even? m)
+                                          (odd? m)]
         :a1)                                       ;; normal guard
 
-       ([[2]] :guard [(even? 1)
-                      (odd? 2)]
-        [[5]] 
-        [[3]] :a2)                 ;; 3 or-ed patterns, first is guarded
+       ( [[2] ] :guard [(even? 1)
+                        (odd? 2)]
+        [ [5] ] 
+        [ [3] ] :a2)                 ;; 3 or-ed patterns, first is guarded
 
-       ([[9]] :guard [(even? 1)
-                      (odd? 2)]
-        [[7]] 
-        [[16]] :guard [(even? 12)
-                       (odd? 22)] 
+       ([ [9] ] :guard [(even? 1)
+                        (odd? 2)]
+        [ [7] ] 
+        [ [16] ] :guard [(even? 12)
+                         (odd? 22)] 
         :a3))                     ;; 3 or-ed patterns, first and 3rd guarded
 ```
 
