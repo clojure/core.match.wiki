@@ -246,20 +246,78 @@ Now we'll see code duplication in both branches for testing x. Maximal sharing w
 
 ## Or Patterns
 
-## Types
+Syntax proposal: or patterns are wrapped in an extra pair of parenthesis.
 
-## Records
+```clojure
+(match [x]
+       [[10]] :a0    ;; normal row
+       ([[1]]
+        [[4]] 
+        [[2]] :a1)   ;; or'ed row
+       ([[2]]
+        [[5]] 
+        [[3]] :a2))  ;; or'ed row
+```
 
 ## Guards
 
-### Other languages
+Syntax Proposal: wrap row in parenthesis, and add :guard and vector of guards
+
+```clojure
+(match [x]
+       [[(1 :as m) (2 :as e)]] :a0                ;; normal row
+       ([[(1 :as m) (2 :as e)]] :guard [(even? m)
+                                        (odd? m)]
+        :a1)                                      ;; row with guards
+```
+
+
+
+### Guards in Other languages
 
 http://adam.chlipala.net/mlcomp/
 http://learnyousomeerlang.com/syntax-in-functions
 http://learnyouahaskell.com/syntax-in-functions
 
+## Mixing Guards and Or patterns
 
+```clojure
+(match [x]
+       [[(1 :as m) (2 :as e)]] :a0                 ;; normal row
+       ([[(1 :as m) (2 :as e)]] :guard [(even? m)
+                                        (odd? m)]
+        :a1)                                       ;; normal guard
+
+       ([[2]] :guard [(even? 1)
+                      (odd? 2)]
+        [[5]] 
+        [[3]] :a2)                 ;; 3 or-ed patterns, first is guarded
+
+       ([[9]] :guard [(even? 1)
+                      (odd? 2)]
+        [[7]] 
+        [[16]] :guard [(even? 12)
+                       (odd? 22)] 
+        :a3))                     ;; 3 or-ed patterns, first and 3rd guarded
+```
+
+Rough AST
+
+```
+<match>       ::== ( match <vars> <patternRow>+ )
+<patternRow> ::== <matchRow> <result>
+                 | ( <matchOrGuardRow>+ <result> )
+
+<matchOrGuardRow>
+              ::== <matchRow>
+                 | <matchRow> :guard <guardList>
+```
 
 ## Java Classes
+
+## Types
+
+## Records
+
 
 ## Integrating core.logic
