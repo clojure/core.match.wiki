@@ -319,5 +319,10 @@ Rough AST
 
 ## Records
 
+## Open Vs. Closed Matching
+
+This is really the static versus dynamic problem. Currently everything we're doing is very much static in nature - compile time. In order for match to be open we will need to convert the decision tree to a DAG which can be traversed at runtime (we could use eval, but we want to explore avoiding that)
+
+If we do have a runtime DAG we'll need to consider how many of the pattern matching concepts translate. In particular *new bindings*. This seems to mean that we'll need to push an environment around that has very efficient lookup times.
 
 ## Integrating core.logic
