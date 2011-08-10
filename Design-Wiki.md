@@ -110,13 +110,13 @@ This change means that we should carefully consider what rest pattern means when
 Then the pattern matrix might expand like this:
 
 ```clojure
-[[1 2] [3 4 5 & rest]]
-[[1 2] [3 4 6 & rest]]
-[[1 2] rest]
+[ [1 2] [3 4 5 & rest] ]
+[ [1 2] [3 4 6 & rest ] ]
+[ [1 2] rest]
 ;; =>
-[[1 2] [3 4 5] rest]
-[[1 2] [3 4 5] rest]
-[[1 2] rest]
+[ [1 2] [3 4 5] rest]
+[ [1 2] [3 4 5] rest]
+[ [1 2] rest]
 ```
 
 This approach seems interesting.
