@@ -250,9 +250,9 @@ Each pattern can have one or more optional guards.
 
 ### Guards in Other languages
 
-http://adam.chlipala.net/mlcomp/
-http://learnyousomeerlang.com/syntax-in-functions
-http://learnyouahaskell.com/syntax-in-functions
+* http://adam.chlipala.net/mlcomp/
+* http://learnyousomeerlang.com/syntax-in-functions
+* http://learnyouahaskell.com/syntax-in-functions
 
 ## Java Classes
 
