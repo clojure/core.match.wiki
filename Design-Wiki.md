@@ -220,29 +220,11 @@ The crash pattern will hold the constraint. crash-pattern should in general caus
 
 ## Maximal sharing & dealing with recur
 
-I think we need to solve the maximal sharing issue sooner rather than later as this effects compilation to SwitchNodes. At the moment we naively compute the decision tree of SwitchNodes. This means that when we compile to Clojure source we'll produce a very large amount of code. 
+My opinion about the importance of maximal sharing is beginning to change. In Maranget's paper 54 typical pattern matches were used. Decisions trees w/o maximal sharing were never larger than 1.5-2X over the code size with maximal sharing.
 
-What's our strategy to "collapse" tests together? Maranget's paper suggests implementing maximal sharing via hash-consing. [Type-Safe Modular Hash-Consing](http://www.lri.fr/~filliatr/ftp/publis/hash-consing2.pdf)
+The best way to control code size is with heuristics for selecting optimal columns to test. For example or patterns should probably be handled last, columns with high branch factors should be scored low for selection, etc.
 
-As far dealing with recur in the presence of maximal sharing I'm leaning towards assigning values into atoms. The performance hit seems acceptable. Definitely open to better ideas.
-
-For example of where maximal sharing comes into play consider:
-
-```clojure
-(match [x y]
-       [ [1 2 3] 4] :a0
-       [ [1 2 3] 5] :a1)
-```
-
-Imagine that the algorithm decides that y is the first column to test. We then have a switch node on y with multiway test for its value - 4 or 5.
-
-```clojure
-(cond
-  (= y 4) ...
-  (= y 5) ...)
-```
-
-Now we'll see code duplication in both branches for testing x. Maximal sharing would avoid this.
+The only concern might code duplication of the actual actions. We'll track how this plays out in practice. 
 
 ## Or Patterns
 
