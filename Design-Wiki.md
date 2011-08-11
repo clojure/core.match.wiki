@@ -256,9 +256,15 @@ Each pattern can have one or more optional guards.
 
 ## Java Classes
 
+Users can just extend Java classes to, say, clojure.lang.ILookUp. Then map destructuring can be used on that type. So map destructuring + guards.
+
 ## Types
 
+See above.
+
 ## Records
+
+Nothing needs to be done excepts guards the actual type.
 
 ## Open Vs. Closed Matching
 
