@@ -246,6 +246,8 @@ Now we'll see code duplication in both branches for testing x. Maximal sharing w
 
 ## Or Patterns
 
+Logical disjunction is defined by separating patterns with a pipe. 
+
 ```clojure
 (match [x]
        [ [10] ] :a0    ;; normal row
@@ -254,12 +256,12 @@ Now we'll see code duplication in both branches for testing x. Maximal sharing w
 
 ## Guards
 
-Syntax Proposal: wrap row in parenthesis, and add :guard and vector of guards
+Each pattern can have one or more optional guards.
 
 ```clojure
 (match [x y z]
        [(a :when even?) _ _] :a0 
-       [_ (b :when odd?) _] :a1)
+       [_ (b :when [odd?, prime?]) _] :a1)
 ```
 
 
