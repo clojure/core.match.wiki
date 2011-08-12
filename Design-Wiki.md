@@ -218,7 +218,7 @@ Then we have the following pattern matrix where % represents the crash pattern:
 
 The crash pattern will hold the constraint. crash-pattern should in general cause a column to be tested only after columns without crash-patterns have been tested first.
 
-## Maximal sharing & dealing with recur
+## Maximal sharing / recur / Tree size optimization
 
 My opinion about the importance of maximal sharing is beginning to change. In Maranget's paper 54 typical pattern matches were used. Decisions trees w/o maximal sharing were never larger than 1.5-2X over the code size with maximal sharing.
 
@@ -236,6 +236,18 @@ Logical disjunction is defined by separating patterns with a pipe.
        [ [(1 | 2 | 3 | 4)] ] :a1)
 ```
 
+## As Patterns
+
+These aren't patterns, rather they are a way to bind a name for a pattern that matches. For example:
+
+```clojure
+(match [x]
+  [[1 ({_ :a} :as y)]] :a0
+  ...)
+```
+
+In the code branch (represented here by :a0) we'd like to use the value bound to y, which matched. This seems like something best handled at emit-pattern time. We can just put the :as binding information on the pattern itself. This means that pattern types should always take a metadata field?
+
 ## Guards
 
 Each pattern can have one or more optional guards.
@@ -245,8 +257,6 @@ Each pattern can have one or more optional guards.
        [(a :when even?) _ _] :a0 
        [_ (b :when [odd?, prime?]) _] :a1)
 ```
-
-
 
 ### Guards in Other languages
 
