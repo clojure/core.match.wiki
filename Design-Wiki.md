@@ -224,7 +224,7 @@ My opinion about the importance of maximal sharing is beginning to change. In Ma
 
 The best way to control code size is with heuristics for selecting optimal columns to test. For example or patterns should probably be handled last, columns with high branch factors should be scored low for selection, etc.
 
-The only concern might code duplication of the actual actions. We'll track how this plays out in practice. 
+The only concern might be code duplication of the actual actions. We'll track how this plays out in practice. Feedback from users during alpha release will be helpful in this regard.
 
 ## Or Patterns
 
