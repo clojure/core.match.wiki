@@ -36,7 +36,7 @@ If a fail node is reached, could report on how the match got to that point.
 Could give error:
 
 ```
-No match found: No match for `y`, successful matches: {x 1}
+No match found: No match for {y 3}, successful matches: {x 1}
 ```
 
 Decent messages for Seq patterns that are gensymed will be more challenging.
