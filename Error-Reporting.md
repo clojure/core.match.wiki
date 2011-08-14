@@ -24,7 +24,19 @@ Warning: Non-comprehensive pattern matrix
 Reporting on matching-so-far
 ---
 
+If a fail node is reached, could report on how the match got to that point.
+
 ```clojure
-(match [x]
-       [1] 1)
+(let [x 1
+      y 2]
+  (match [x y]
+         [1 3] 1))
 ```
+
+Could give error:
+
+```
+No match found: No match for `y`, successful matches: {x 1}
+```
+
+Decent messages for Seq patterns that are gensymed will be more challenging.
