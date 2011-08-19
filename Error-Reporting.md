@@ -21,6 +21,8 @@ Might give warning:
 Warning: Non-comprehensive pattern matrix
 ```
 
+*Done*
+
 Reporting on matching-so-far
 ---
 
