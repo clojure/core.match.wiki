@@ -53,3 +53,11 @@ Some useful information to report:
 - Number of SwitchNodes created at compile time
 - Number of LeafNodes created at compile time (?)
 - Execution trace of Matrix->DAG compilation
+
+
+Pre/post Matrix expansion
+----
+
+It would be useful to show the origin of the expanded occurances in error messages.
+
+This would make following long lists easier, for example.
