@@ -43,3 +43,13 @@ No match found: No match for {y 3}, successful matches: {x 1, z 3}
 ```
 
 Decent messages for Seq patterns that are gensymed will be more challenging.
+
+Diagnostics
+---
+
+Some useful information to report:
+
+- Number of branches tested at runtime (how many `cond`s executed)
+- Number of SwitchNodes created at compile time
+- Number of LeafNodes created at compile time (?)
+- Execution trace of Matrix->DAG compilation
