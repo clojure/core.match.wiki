@@ -33,7 +33,7 @@ match.perf=> (match [(java.util.Date. 2010 10 1 12 30)]
 (extend-type java.awt.Color
   IMatchLookup
   (val-at* [this k not-found]
-    (if-let [[k v] (find (bean this) k)]
+    (if-let [[_ v] (find (bean this) k)]
       v
       not-found)))
 ```
