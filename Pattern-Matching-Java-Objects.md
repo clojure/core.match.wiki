@@ -24,3 +24,27 @@ match.perf=> (match [(java.util.Date. 2010 10 1 12 30)]
                     :else :wrong)
 10
 ```
+
+# Matching Java Beans
+
+`clojure.core/bean` makes pattern matching Java Beans incredibly easy.
+
+```clojure
+(extend-type java.awt.Color
+  IMatchLookup
+  (val-at* [this k not-found]
+    (if-let [[k v] (find (bean this) k)]
+      v
+      not-found)))
+```
+
+```clojure
+match.core=> (match [java.awt.Color/black]
+                    [{:red red :green green :blue blue}] [red green blue]
+                    :else :error)
+[0 0 0]
+match.core=> (match [java.awt.Color/blue]
+                    [{:red red :green green :blue blue}] [red green blue]
+                    :else :error)
+[0 0 255]
+```
