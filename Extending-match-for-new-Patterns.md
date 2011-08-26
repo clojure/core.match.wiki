@@ -47,7 +47,7 @@ Let's define that case.
 
 ## Converting Pattern to Source
 
-If we attempt to pattern match currently, we will get some strange output.
+If we attempt to pattern match currently, the regex syntax will be treated as a normal `LiteralPattern`, which simply uses `=` to test a branch.
 
 ```clojure
 match.core.debug=> (m-to-clj [x]
