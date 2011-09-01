@@ -39,10 +39,10 @@ Let's define that case.
 
 ```clojure
 (defmethod pattern-compare [RegexPattern RegexPattern]
-  [a b] 
-  (if (= (.pattern (:regex a)) (.pattern (:regex b)))
-    0
-    -1))
+  [a b] (if (and (= (.pattern (:regex a)) (.pattern (:regex b)))
+                 (= (.flags (:regex a)) (.flags (:regex b))))
+          0
+          -1))
 ```
 
 ## Converting Pattern to Source
