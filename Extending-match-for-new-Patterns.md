@@ -8,7 +8,7 @@ First, we need to add a new method for `emit-pattern`.
 
 `emit-pattern` is used in the initial traversal of the pattern matrix, converting normal Clojure forms into patterns.
 
-`emit-pattern` dispatches on the `type` of a form. When the conversion process comes across a regex pattern, we'd like to drop in our customized pattern.
+`emit-pattern` dispatches on the `class` of a form. When the conversion process comes across a regex pattern, we'd like to drop in our customized pattern.
 
 What to dispatch on?
 
