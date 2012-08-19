@@ -180,8 +180,8 @@ Guards are simple boolean tests. You can specify them like so:
 ```clojure
 (let [y '(2 3 4 5)]
   (match [y]
-    [[_ (a :when even?) _ _]] :a0
-    [[_ (b :when [odd? div3?]) _ _]] :a1))
+    [[_ (a :guard even?) _ _]] :a0
+    [[_ (b :guard [odd? div3?]) _ _]] :a1))
 ;; => :a1
 ```
 
