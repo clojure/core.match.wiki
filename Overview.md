@@ -62,6 +62,36 @@ Wherever you would use a wildcard you can use a binding:
 ;; => [:a0 4]
 ```
 
+Local scope and Symbols
+----
+
+A symbol pattern can represent one of three behaviours:
+
+1. Match on a literal symbol.
+
+```clojure
+(match [['my-sym]]
+  [['my-sym]] :success)  ;; Branch is chosen because (= 'my-sym 'my-sym)
+;; => :success
+```
+
+2. Match the value of an existing local binding.
+
+```clojure
+(let [a (+ 1 2)]
+  (match [[3]]
+    [[a]] a))  ;; 3 matches against the value of `a`, local binding is preserved
+;; => 3
+```
+
+3. Create a "named" wildcard pattern that creates a binding of the given name to the right of the pattern row.
+
+```clojure
+(match [['my-sym]]
+  [[a]] a) ;; a is a wildcard, here bound to 'my-sym on the right of the pattern row
+;; => 'my-sym
+```
+
 Vector matching
 ----
 
