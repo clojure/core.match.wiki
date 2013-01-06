@@ -67,7 +67,7 @@ Local scope and Symbols
 
 A symbol pattern can represent one of three behaviours:
 
-1. Match on a literal symbol.
+* Match on a literal symbol.
 
 ```clojure
 (match [['my-sym]]
@@ -75,7 +75,7 @@ A symbol pattern can represent one of three behaviours:
 ;; => :success
 ```
 
-2. Match the value of an existing local binding.
+* Match the value of an existing local binding.
 
 ```clojure
 (let [a (+ 1 2)]
@@ -84,7 +84,7 @@ A symbol pattern can represent one of three behaviours:
 ;; => 3
 ```
 
-3. Create a "named" wildcard pattern that creates a binding of the given name to the right of the pattern row.
+* Create a "named" wildcard pattern that creates a binding of the given name to the right of the pattern row.
 
 ```clojure
 (match [['my-sym]]
