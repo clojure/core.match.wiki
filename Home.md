@@ -1,5 +1,6 @@
 ## Overview
 * [[Features]]
-* [[Usage]]
+* [[Basic Usage]]
+* [[Advanced Usage]]
 * [[Development]]
 * [[References]]
