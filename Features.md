@@ -27,6 +27,10 @@ might find in popular functional programming languages.
 We've formatted it to make the clauses a bit more clear. Obviously
 this expression will return `4`.
 
+core.match supports matching sequential types, vectors types, map
+types, and POJOs. It supports matching on local variables, and
+features both or patterns and guard patterns.
+
 See [[Basic Usage]] for more examples and [[Advanced Usaged]] for
 directions on how to extend your custom data types so they can
 participate in pattern matching.
