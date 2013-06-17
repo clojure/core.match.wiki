@@ -6,10 +6,11 @@ and running on other Clojure implementations.
 
 Unlike pattern matching found in most functional programming languages
 core.match does not promote matching on concrete types. Instead
-core.match matches on much more abstract interfaces -
+core.match matches on abstract interfaces / protocols -
 `IPersistentVector`, `ILookup`, `Sequential` and so on.
 
-For example here is a simple pattern match:
+Here is a simple pattern match not much different from what you
+might find in popular functional programming languages.
 
 ```clj
 (let [x true
