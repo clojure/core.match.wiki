@@ -1,5 +1,5 @@
 Matching Literals
-===
+---
 
 The simplest thing you can do is match literals:
 
@@ -29,7 +29,7 @@ When matching on a single variable you may omit the brackets:
 ```
 
 Binding
-===
+---
 
 You may match values and give them names for later use:
 
@@ -46,4 +46,4 @@ becomes more useful (consider red black tree balancing for example).
 
 
 Sequential types
-===
+---
