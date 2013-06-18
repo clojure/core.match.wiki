@@ -150,7 +150,7 @@ Will return `:a1`.
 Or patterns
 ---
 
-core.match support or patterns which is sugar for specifying
+core.match supports "or"" patterns - sugar for specifying
 alternatives.
 
 ```clj
