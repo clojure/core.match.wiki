@@ -8,7 +8,8 @@ matching will work on any instance of `ILookup`.
 However how can we make pattern matching work on types that we don't
 control like `java.util.Date`? Since `clojure.lang.ILookup` is a Java
 interface and not a protocol this cannot be use to extend types you
-don't control.
+don't control (this doesn't apply to ClojureScript where `ILookup` *is*
+a protocol).
 
 In order to address this shortcoming core.match provides map matching
 on any type extended to the
@@ -38,6 +39,7 @@ This is all you need to allow map pattern matching on all
 Note there is no reason to actually extend `java.util.Date` in this way,
 you can get this functionality for free by requiring
 `clojure.core.match.date`.
+
 
 Extending pattern matching
 ---
