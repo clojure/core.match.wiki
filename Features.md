@@ -31,6 +31,6 @@ core.match supports matching sequential types, vectors types, map
 types, and POJOs. It supports matching on local variables, and
 features both or patterns and guard patterns.
 
-See [[Basic Usage]] for more examples and [[Advanced Usaged]] for
+See [[Basic Usage]] for more examples and [[Advanced Usage]] for
 directions on how to extend your custom data types so they can
 participate in pattern matching.
