@@ -103,8 +103,9 @@ implementing `groupable?`
 
 You can see that this logic defines whether two pattern patterns may
 be tested together. Two instances of the same logical `RegexPattern`
-are not equal, this `groupable?` provides the information that
-core.match needs to know that two instances are in fact the same.
+are not equal, this `groupable?` implementation provides the
+information that core.match needs to know that two instances are in
+fact the same.
 
 There is a simple implementation of this present in core.match in
 the `clojure.core.match.regex` namespace.
