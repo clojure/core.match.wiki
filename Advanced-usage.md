@@ -104,7 +104,7 @@ implementing `groupable?`
          (= (.flags ra) (.flags rb)))))
 ```
 
-You can see that this logic defines whether two pattern patterns may
+You can see that this logic defines whether two patterns may
 be tested together. Two instances of the same logical `RegexPattern`
 are not equal, this `groupable?` implementation provides the
 information that core.match needs to know that two instances are in
