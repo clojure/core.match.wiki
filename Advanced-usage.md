@@ -85,10 +85,10 @@ That's it!
 One additional thing you can do is allow core.match to optimize
 testing of your patterns. In order to optimize core.match needs to
 know that adjacent patterns in the same column may be tested
-together. For example above the pattern `#"hello"` appears stacked in
-the first column - these cases could be tested together (core.match
-will not attempt to share these by default as making assumptions about
-equality is risky business).
+together. In the pattern above `#"hello"` appears stacked in the first
+column - these cases could be tested together (core.match will not
+attempt to share these by default as making assumptions about equality
+is risky business).
 
 This information can be communicated to the core.match compiler by
 implementing `groupable?`
