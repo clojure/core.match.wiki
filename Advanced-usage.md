@@ -116,9 +116,12 @@ Implementing a new pattern
 
 The most sophisticated extension to core.match is constructing a
 completely new pattern. The previous example is a greatly simplified
-interface to more powerful facilities. The regular expression example
-does allow for pattern nesting. Writing you own requires understanding
-the basics of algorithm that core.match employs when compiling a
+interface to more powerful facilities - the regular expression example
+does allow for arbitrarily nested patterns the way that other patterns
+do.
+
+Writing your own pattern that supports arbitrary nesting requires
+understanding the algorithm that core.match employs when compiling a
 pattern.
 
 Pattern modifiers
