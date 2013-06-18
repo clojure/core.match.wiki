@@ -112,3 +112,16 @@ the `clojure.core.match.regex` namespace.
 
 Implementing a new pattern
 ---
+
+The most sophisticated extension to core.match is constructing a
+completely new pattern. The previous example is a greatly simplified
+interface to more powerful facilities. The regular expression example
+does allow for pattern nesting. Writing you own requires understanding
+the basics of algorithm that core.match employs when compiling a
+pattern.
+
+Pattern modifiers
+---
+
+It's often useful to allow users to provide pattern modifiers - for
+example map patterns allow an `:only` modifier.
