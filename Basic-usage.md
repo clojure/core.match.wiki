@@ -86,11 +86,91 @@ Both seq and vector patterns support rest patterns. As in Clojure's
 builtin destructuring, rest pattern will capture the "rest" of a
 collection.
 
+```clj
+(let [x '(1 2)]
+  (match [x]
+    [([1] :seq)] :a0
+    [([1 & r] :seq)] [:a1 r]
+    :else nil))
+```
+
 Map patterns
 ---
+
+core.match supports matching maps. Here is a simple example:
+
+```clj
+(let [x {:a 1 :b 1}]
+  (match [x]
+    [{:a _ :b 2}] :a0
+    [{:a 1 :b 1}] :a1
+    [{:c 3 :d _ :e 4}] :a2
+    :else nil))
+```
+
+This will return `:a1`. Not that if you specify a key but you don't
+care about its value, you asserting that the key must at least be
+present for example:
+
+```clj
+(let [x {:a 1 :b 1}]
+  (match [x]
+    [{:c _}] :a0
+    :else :no-match))
+```
+
+Will return `:no-match` since the map does not have the key `:c`.
+
+It's also useful to specify that some map has *only* a set of
+specified keys, this can be accomplished with the `:only` map pattern
+modifier:
+
+```clj
+(let [x {:a 1 :b 2}]
+  (match [x]
+    [({:a _ :b 2} :only [:a :b])] :a0
+    [{:a 1 :c _}] :a1
+    [{:c 3 :d _ :e 4}] :a2
+    :else nil))
+```
+
+This will return `:a0` however the following:
+
+```clj
+(let [x {:a 1 :b 2 :c 3}]
+  (match [x]
+    [({:a _ :b 2} :only [:a :b])] :a0
+    [{:a 1 :c _}] :a1
+    [{:c 3 :d _ :e 4}] :a2
+    :else nil))
+```
+
+Will return `:a1`.
 
 Or patterns
 ---
 
+core.match support or patterns which is sugar for specifying
+alternatives.
+
+```clj
+(let [x 4 y 6 z 9]
+  (match [x y z]
+    [(:or 1 2 3) _ _] :a0
+    [4 (:or 5 6 7) _] :a1
+    :else nil))
+```
+
+This is much more succinct that having to define six separate clauses.
+
 Guards
 ---
+
+core.match supports arbitrary guards on patterns:
+
+```clj
+(match [1 2]
+  [(_ :guard #(odd? %)) (_ :guard odd?)] :a1
+  [(_ :guard #(odd? %)) _] :a2
+  :else :a4)
+```
