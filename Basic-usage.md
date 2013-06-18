@@ -108,7 +108,7 @@ core.match supports matching maps. Here is a simple example:
     :else nil))
 ```
 
-This will return `:a1`. Not that if you specify a key but you don't
+This will return `:a1`. Note that if you specify a key but you don't
 care about its value, you asserting that the key must at least be
 present for example:
 
