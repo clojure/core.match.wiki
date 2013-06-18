@@ -109,8 +109,8 @@ core.match supports matching maps. Here is a simple example:
 ```
 
 This will return `:a1`. Note that if you specify a key but you don't
-care about its value, you asserting that the key must at least be
-present for example:
+care about its value, you are asserting that the key must at least be
+present. For example:
 
 ```clj
 (let [x {:a 1 :b 1}]
@@ -119,7 +119,7 @@ present for example:
     :else :no-match))
 ```
 
-Will return `:no-match` since the map does not have the key `:c`.
+will return `:no-match` since the map does not have the key `:c`.
 
 It's also useful to specify that some map has *only* a set of
 specified keys, this can be accomplished with the `:only` map pattern
