@@ -35,7 +35,7 @@ This is all you need to allow map pattern matching on all
   :else :no-match)
 ```
 
-Note there is no reason to actually extend java.util.Date in this way,
+Note there is no reason to actually extend `java.util.Date` in this way,
 you can get this functionality for free by requiring
 `clojure.core.match.date`.
 
@@ -83,11 +83,12 @@ your pattern.
 That's it!
 
 One additional thing you can do is allow core.match to optimize
-testing of your patterns. core.match simply needs some way to know
-patterns in the same column may be tested together. For example above
-the pattern `#"hello"` appears twice in the first column - these cases
-could be tested together. core.match will not attempt to share these
-by default as making assumptions about equality is risky business.
+testing of your patterns. In order to optimize core.match needs to
+know that adjacent patterns in the same column may be tested
+together. For example above the pattern `#"hello"` appears stacked in
+the first column - these cases could be tested together (core.match
+will not attempt to share these by default as making assumptions about
+equality is risky business).
 
 This information can be communicated to the core.match compiler by
 implementing `groupable?`
