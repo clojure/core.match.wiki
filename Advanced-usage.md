@@ -7,7 +7,7 @@ matching will work on any instance of `ILookup`.
 
 However how can we make pattern matching work on types that we don't
 control like `java.util.Date`? Since `clojure.lang.ILookup` is a Java
-interface and not a protocol this can not be use to extend types you
+interface and not a protocol this cannot be use to extend types you
 don't control.
 
 In order to address this shortcoming core.match provides map matching
