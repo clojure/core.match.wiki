@@ -29,7 +29,8 @@ this expression will return `4`.
 
 core.match supports matching sequential types, vectors types, map
 types, and POJOs. It supports matching on local variables, and
-features both or patterns and guard patterns.
+features both or patterns and guard patterns. It also has experimental
+support for matching on concrete Java arrays as well as binary data.
 
 See [[Basic Usage]] for more examples and [[Advanced Usage]] for
 directions on how to extend your custom data types so they can
