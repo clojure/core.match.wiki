@@ -1,4 +1,5 @@
 * [[Implementation Overview]]
 * [[Function application]]
+* [[deftype and defrecord matching]]
 * [[Refactoring Vector Patterns]]
 * [[Predicate Dispatch]]
