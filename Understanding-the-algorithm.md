@@ -260,7 +260,7 @@ consider all keys. The above translates to the following pattern matrix:
 Fig. 11
 
     x
------------
+------------------
 [{:a _ :b 2}     ] 1
 [{:a 1 :b 1}     ] 2
 [{:c 3 :d _ :e 4}] 3
@@ -273,7 +273,7 @@ If we *specialize* this matrix on the map pattern we will get the following:
 Fig. 12
 
  x_a x_b x_c x_d x_e
----------------------
+----------------------
 [(_)  2   _   _   _  ] 1
 [ 1   1   _   _   _  ] 2
 [ _   _   3  (_)  4  ] 3
