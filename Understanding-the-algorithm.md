@@ -272,7 +272,7 @@ consider all keys. The above translates to the following pattern matrix:
 ```
 Fig. 11
 
-    x
+        x
 ------------------
 [{:a _ :b 2}     ] 1
 [{:a 1 :b 1}     ] 2
