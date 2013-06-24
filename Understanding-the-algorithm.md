@@ -147,6 +147,16 @@ We are left with a pattern matrix that only has one row and it is a
 row of wildcards - we have arrived at a terminal node of the decision
 tree and should return `1`.
 
+**Note:** A close reading of Maranget's paper (pg 3) will show that we've
+  diverged a bit from the original approach - wildcards are carried
+  forward during specialization in Maranget's paper. This is a code
+  size issue, particularly under the JVM where there are method size
+  limits. core.match on the JVM backtracks via preallocated exceptions
+  as these will get optimized into long jumps. This allows defaults to
+  be shared without carrying them forward. For ClojureScript we do
+  carry them forward as using exception for backtracking is expensive
+  in JavaScript.
+
 ## The Decision Tree
 
 Every time we specialize a pattern matrix we will produce a
