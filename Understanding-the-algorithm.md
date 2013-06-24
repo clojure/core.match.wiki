@@ -110,7 +110,7 @@ We've dropped the `y` column as we assume we successfully matched
 Fig. 5
 
  y x z
------
+-------
 [t f _] 2
 [_ _ f] 3
 [_ _ t] 4
@@ -139,7 +139,7 @@ When we *specialize* this matrix on `t` we'll be left with:
 Fig. 7
 
  x
------
+---
 [_] 1
 ```
 
