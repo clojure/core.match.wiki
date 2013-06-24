@@ -124,7 +124,8 @@ do.
 
 Writing your own pattern that supports arbitrary nesting requires
 understanding the algorithm that core.match employs when compiling a
-pattern.
+pattern. You should read [[Understanding the algorithm]] before
+reading the rest of this section.
 
 Pattern modifiers
 ---
