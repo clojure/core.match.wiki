@@ -103,17 +103,18 @@ Fig. 4
 [_ t] 1
 ```
 
-And the *default* matrix will look like the following:
+We've dropped the `y` column as we assume we successfully matched
+`t`. The *default* matrix will look like the following:
 
 ```
 Fig. 5
 
- x z
+ y x z
 -----
-[f _] 2
-[_ f] 3
-[_ t] 4
-[_ _] 5
+[t f _] 2
+[_ _ f] 3
+[_ _ t] 4
+[_ _ _] 5
 ```
 
 At this point it should hopefully be clear that we can now recursively
