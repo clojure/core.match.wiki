@@ -169,8 +169,7 @@ pattern matrix where the rows are empty (no column).
 
 It is possible that we may arrive at a matrix which has *no
 rows*. This means no match exists and for this case we will emit a
-`FailNode` which will be compiled to an exception when we generate
-source.
+`FailNode` which will be compiled to a backtrack.
 
 The decision tree is a directed acyclic graph produced by the
 described algorithm and it will be composed of `SwitchNode`,
