@@ -231,4 +231,57 @@ pattern matrix into a form such that Maranget's approach again
 applies. A quick glance at `Fig. 9` shows that `v1` will be the next
 *necessary* column.
 
+Maranget illustrates this point with ML style data types but it should
+be clear that the idea works just as well for Clojure vectors as they
+are also positional in the same way that ML style data type
+constructors are.
+
 ## Map patterns
+
+Maranget's paper does not go into the problem of matching maps
+(dictionaries). However it's not too difficult to see how the approach
+can be extended to optimize matching maps.
+
+Consider the following match expression:
+
+```clj
+(match [x]
+  [{:a _ :b 2}] 1
+  [{:a 1 :b 1}] 2
+  [{:c 3 :d _ :e 4}] 3
+  :else 4)
+```
+
+We can make map pattern matching conform to Maranget's approach - we
+consider all keys. The above translates to the following pattern matrix:
+
+```
+Fig. 11
+
+    x
+-----------
+[{:a _ :b 2}     ] 1
+[{:a 1 :b 1}     ] 2
+[{:c 3 :d _ :e 4}] 3
+[ _              ] 4
+```
+
+If we *specialize* this matrix on the map pattern we will get the following:
+
+```
+Fig. 12
+
+ x_a x_b x_c x_d x_e
+---------------------
+[(_)  2   _   _   _  ] 1
+[ 1   1   _   _   _  ] 2
+[ _   _   3  (_)  4  ] 3
+```
+
+Note that the wildcard patterns specified by the user are not real
+wildcards, they must be tested - the user has specified that key must
+exist regardless of the value thus we write `(_)` to differentiate
+between that and the *real* wildcards - those values that are implied
+that truly do not need to be tested.
+
+We now have a pattern matrix that can be optimized by Maranget's procedure.
