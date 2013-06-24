@@ -223,11 +223,11 @@ required. The *specialized* matrix will look like this:
 ```
 Fig. 9
 
- v0 v1 v2 x
-------------
-[_  2  2  t] 1
-[_  2  3  f] 2
-[1  2  4  _] 3
+ v_0 v_1 v_2 x
+---------------
+[ _   2   2  t] 1
+[ _   2   3  f] 2
+[ 1   2   4  _] 3
 ```
 
 And the default matrix will look like:
