@@ -90,7 +90,7 @@ Fig. 3
 At this point we now can generate the first *switch* of the decision
 tree. From this step we will compute two new pattern matrices - one
 will represent a *specialized* matrix - the matrix that remains after
-we've made successful match, and the *default* matrix - the matrix if
+we've made a successful match, and the *default* matrix - the matrix if
 we don't find a match.
 
 The *specialized* matrix will look like the following:
