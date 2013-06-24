@@ -153,7 +153,7 @@ Every time we specialize a pattern matrix we will produce a
 `SwitchNode`, this node will eventually be compiled down to a test and
 will dispatch either to the results of the *specialized* matrix or the
 *default* matrix. If we get to a case where we have a pattern matrix
-containing only a row of wildcards illustrated in `Fig. 7` we will
+containing only a row of wildcards as illustrated in `Fig. 7` we will
 produce a `LeafNode`. We also produce a `LeafNode` when we have a
 pattern matrix where the rows are empty (no column).
 
