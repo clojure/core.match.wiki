@@ -36,8 +36,8 @@ Fig. 1
 [_ _ _] 5
 ```
 
-Note for brevity and alignment that we've replaced `true` with `t` and
-`false` with `f`. Note that the final line is represented as a line of
+For brevity and alignment that we've replaced `true` with `t` and
+`false` with `f`. The final line is represented as a line of
 wildcards. Finally we label the columns with the variables (in this
 context we may use the word "occurrence") and the rows.
 
@@ -280,7 +280,7 @@ Fig. 12
 [ _   _   3  (_)  4  ] 3
 ```
 
-Note that the wildcard patterns specified by the user are not real
+The wildcard patterns specified by the user are not real
 wildcards, they must be tested - the user has specified that key must
 exist regardless of the value thus we write `(_)` to differentiate
 between that and the *real* wildcards - those values that are implied
