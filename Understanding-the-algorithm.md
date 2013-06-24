@@ -143,10 +143,9 @@ Fig. 7
 [_] 1
 ```
 
-Note that there is no *default* matrix and we are left with a pattern
-matrix that only has one row and it is a row of wildcards - we have
-arrived at a terminal node of the decision tree and should return
-`1`.
+We are left with a pattern matrix that only has one row and it is a
+row of wildcards - we have arrived at a terminal node of the decision
+tree and should return `1`.
 
 ## The Decision Tree
 
