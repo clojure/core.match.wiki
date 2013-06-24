@@ -144,6 +144,91 @@ Fig. 7
 
 Note that there is not *default* matrix and we are left with a pattern
 matrix that only has one row and it is a row of wildcards - we have
-arrived at a terminal node of the decisions tree and should return `1`.
+arrived at a terminal node of the decisions tree and should return
+`1`.
+
+## The Decision Tree
+
+Every time we specialize a pattern matrix we will produce a
+`SwitchNode`, this node will eventually be compile down to a test and
+will dispatch either to the results of the *specialized* matrix or the
+*default* matrix. If we get to case illustrated in `Fig. 7` we will
+produce a `LeafNode`.
+
+It is possible that we may arrive at a matrix which has *no
+rows*. This means no match exists and for this case we will emit a
+`FailNode` which will be compiled to an exception when we generate
+source.
+
+The decision tree is a directed acyclic graph produced by the
+described algorithm and it will be composed of `SwitchNode`s,
+`LeafNode`s, and `FailNode`s.
+
+As Maranget shows in his paper - the simple idea of picking the
+*necessary* column produces compact decision trees.
 
 ## Constructors
+
+Thus far we have only demonstrated matching on literals. Pattern
+matching derives most of it power and benefit when applied to data
+structures. Consider the following match expression where we match on
+a Clojure vector:
+
+```clojure
+(let [v [1 2 4]
+      x true]
+  (match [v x]
+    [[_ 2 2] true] 1
+    [[_ 2 3] false] 2
+    [[1 2 4] _] 3
+    :else 4))
+```
+
+This can be represented with the following matrix:
+
+```
+Fig. 8
+
+    v    x
+-----------
+[[_ 2 2] t] 1
+[[_ 2 3] f] 2
+[[1 2 4] _] 3
+[   _    _] 4
+```
+
+How can we match the contents of the vector? We simply need to
+transform the matrix into a form where Maranget's algorithm can it's
+work. When we *specialize* in this case, we are not specializing on a
+particular value, but whether the value to be tested is a vector of a
+certain size.
+
+`v` in this case is already the *necessary* column so no swapping is
+required. The *specialized* matrix will look like this:
+
+```
+Fig. 9
+
+ v0 v1 v2 x
+------------
+[_  2  2  t] 1
+[_  2  3  f] 2
+[1  2  4  _] 3
+```
+
+And the default matrix will look lie:
+
+```
+Fig. 10
+
+ v x
+-----
+[_ _] 4
+```
+
+So we can see that for complex patterns we simply try to convert the
+pattern matrix into a form such that Maranget's approach again
+applies. A quick glance at `Fig. 9` shows that `v1` will be the next
+*necessary* column.
+
+## Map patterns
