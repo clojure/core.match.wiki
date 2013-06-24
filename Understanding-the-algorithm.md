@@ -217,7 +217,7 @@ Fig. 9
 [1  2  4  _] 3
 ```
 
-And the default matrix will look lie:
+And the default matrix will look like:
 
 ```
 Fig. 10
