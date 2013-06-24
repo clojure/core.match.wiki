@@ -36,10 +36,10 @@ Fig. 1
 [_ _ _] 5
 ```
 
-Note that we've replaced `true` with `t` and `false` with `f`. Note
-that the final line is represented as a line of wildcards. Finally we
-label the columns with the variables (in this context we will use the
-word "occurrence") and the rows.
+Note for brevity and alignment that we've replaced `true` with `t` and
+`false` with `f`. Note that the final line is represented as a line of
+wildcards. Finally we label the columns with the variables (in this
+context we may use the word "occurrence") and the rows.
 
 Maranget's algorithm is based on a surprisingly simple
 insight. The semantics of pattern matching dictate that we evaluate
@@ -50,13 +50,13 @@ leeway because of wildcards.
 Observe that for the first line to succeed we need never consider
 `x`. But this is an important observation! Maranget's algorithm
 approach produces optimal decisions trees by finding the columns that
-*must* be tested and testing them *first*.
+*must* be tested and testing them *first*. This is done by scoring
+columns to determine what to test next.
 
 So how do we score a column? Wilcards obviously shouldn't add anything
 to a column's score. But in addition real patterns below a wildcard
 should also not add to a column's score. Given these simple rules the
-matrix when changed to represent the scoring process looks something
-like this:
+scored matrix looks like this:
 
 ```
 Fig. 2
@@ -72,7 +72,7 @@ Fig. 2
 
 It's now immediately clear that the `y` column should be tested
 first. Maranget's algorithm modifies the pattern matrix by swapping
-the column that should be tested so that it is the new first column,
+the column that should be tested so that it is the new first column
 giving us:
 
 ```
@@ -142,7 +142,7 @@ Fig. 7
 [_] 1
 ```
 
-Note that there is not *default* matrix and we are left with a pattern
+Note that there is no *default* matrix and we are left with a pattern
 matrix that only has one row and it is a row of wildcards - we have
 arrived at a terminal node of the decisions tree and should return
 `1`.
@@ -150,7 +150,7 @@ arrived at a terminal node of the decisions tree and should return
 ## The Decision Tree
 
 Every time we specialize a pattern matrix we will produce a
-`SwitchNode`, this node will eventually be compile down to a test and
+`SwitchNode`, this node will eventually be compiled down to a test and
 will dispatch either to the results of the *specialized* matrix or the
 *default* matrix. If we get to case illustrated in `Fig. 7` we will
 produce a `LeafNode`.
@@ -161,8 +161,8 @@ rows*. This means no match exists and for this case we will emit a
 source.
 
 The decision tree is a directed acyclic graph produced by the
-described algorithm and it will be composed of `SwitchNode`s,
-`LeafNode`s, and `FailNode`s.
+described algorithm and it will be composed of `SwitchNode`,
+`LeafNode`, and `FailNode` instances.
 
 As Maranget shows in his paper - the simple idea of picking the
 *necessary* column produces compact decision trees.
@@ -198,7 +198,7 @@ Fig. 8
 ```
 
 How can we match the contents of the vector? We simply need to
-transform the matrix into a form where Maranget's algorithm can it's
+transform the matrix into a form where Maranget's algorithm can
 work. When we *specialize* in this case, we are not specializing on a
 particular value, but whether the value to be tested is a vector of a
 certain size.
