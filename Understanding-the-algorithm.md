@@ -152,8 +152,10 @@ tree and should return `1`.
 Every time we specialize a pattern matrix we will produce a
 `SwitchNode`, this node will eventually be compiled down to a test and
 will dispatch either to the results of the *specialized* matrix or the
-*default* matrix. If we get to case illustrated in `Fig. 7` we will
-produce a `LeafNode`.
+*default* matrix. If we get to a case where we have a pattern matrix
+containing only a row of wildcards illustrated in `Fig. 7` we will
+produce a `LeafNode`. We also produce a `LeafNode` when we have a
+pattern matrix where the rows are empty (no column).
 
 It is possible that we may arrive at a matrix which has *no
 rows*. This means no match exists and for this case we will emit a
