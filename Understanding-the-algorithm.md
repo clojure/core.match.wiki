@@ -49,7 +49,7 @@ leeway because of wildcards.
 
 Observe that for the first line to succeed we need never consider
 `x`. But this is an important observation! Maranget's
-approach produces optimal decisions trees by finding the columns that
+approach produces optimal decision trees by finding the columns that
 *must* be tested and testing them *first*. This is done by scoring
 columns to determine what to test next.
 
@@ -145,7 +145,7 @@ Fig. 7
 
 Note that there is no *default* matrix and we are left with a pattern
 matrix that only has one row and it is a row of wildcards - we have
-arrived at a terminal node of the decisions tree and should return
+arrived at a terminal node of the decision tree and should return
 `1`.
 
 ## The Decision Tree
