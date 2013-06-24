@@ -172,7 +172,7 @@ As Maranget shows in his paper - the simple idea of picking the
 ## Constructors
 
 Thus far we have only demonstrated matching on literals. Pattern
-matching derives most of it power and benefit when applied to data
+matching derives most of its power and benefit when applied to data
 structures. Consider the following match expression where we match on
 a Clojure vector:
 
