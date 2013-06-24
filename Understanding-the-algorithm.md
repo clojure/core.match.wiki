@@ -169,7 +169,10 @@ pattern matrix where the rows are empty (no column).
 
 It is possible that we may arrive at a matrix which has *no
 rows*. This means no match exists and for this case we will emit a
-`FailNode` which will be compiled to a backtrack.
+`FailNode` which will be compiled to a backtrack (if the host,
+i.e. JavaScript does not have efficient backtracking via exceptions,
+we have a different compilation procedure and `FailNode` instances will
+be compiled into a "No match" error).
 
 The decision tree is a directed acyclic graph produced by the
 described algorithm and it will be composed of `SwitchNode`,
