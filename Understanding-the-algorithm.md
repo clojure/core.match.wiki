@@ -53,7 +53,7 @@ approach produces optimal decisions trees by finding the columns that
 *must* be tested and testing them *first*. This is done by scoring
 columns to determine what to test next.
 
-So how do we score a column? Wilcards obviously shouldn't add anything
+So how do we score a column? Wildcards obviously shouldn't add anything
 to a column's score. But in addition real patterns below a wildcard
 should also not add to a column's score. Given these simple rules the
 scored matrix looks like this:
