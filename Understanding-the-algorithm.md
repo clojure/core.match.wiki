@@ -104,7 +104,7 @@ Fig. 4
 ```
 
 We've dropped the `y` column as we assume we successfully matched
-`t`. The *default* matrix will look like the following:
+`f`. The *default* matrix will look like the following:
 
 ```
 Fig. 5
