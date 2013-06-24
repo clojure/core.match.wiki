@@ -48,7 +48,7 @@ evaluated left to right. Even so this gives us a surprising amount of
 leeway because of wildcards.
 
 Observe that for the first line to succeed we need never consider
-`x`. But this is an important observation! Maranget's algorithm
+`x`. But this is an important observation! Maranget's
 approach produces optimal decisions trees by finding the columns that
 *must* be tested and testing them *first*. This is done by scoring
 columns to determine what to test next.
