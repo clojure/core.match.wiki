@@ -285,4 +285,7 @@ exist regardless of the value thus we write `(_)` to differentiate
 between that and the *real* wildcards - those values that are implied
 that truly do not need to be tested.
 
-We now have a pattern matrix that can be optimized by Maranget's procedure.
+We now have a pattern matrix that can be optimized by Maranget's
+procedure. In core.match the existential patterns for the keys
+scores lower than real constructor patterns, thus `x_b` will be the
+next *necessary* column.
