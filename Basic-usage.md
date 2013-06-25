@@ -175,18 +175,16 @@ core.match supports arbitrary guards on patterns:
   :else :a4)
 ```
 
-Primitive Arrays (Experimental)
+Arrays (Experimental)
 ---
 
-For performance reasons it may be useful to match on primitive
-arrays. The vector matching logic can be specialized on
-Java arrays. See [[Advanced Usage]] for a longer description.
+For performance reasons it may be useful to match on host arrays
+(Java, JavaScript). The vector matching logic can be specialized on
+host arrays. See [[Advanced Usage]] for a longer description.
 
 Binary data (Experimental)
 ---
 
-Similar to primitive arrays it's useful to use the same vector
-matching syntax to match on binary data. Currently there is only a
-proof of concept in the repository. Conceptually it only slightly
-different from matching primitive arrays, see [[Advanced Usage] for a
-longer description.
+Similar to arrays it's useful to use the same vector matching syntax
+to match on binary data. Currently there is only a proof of concept in
+the repository. See [[Advanced Usage] for a longer description.
