@@ -187,4 +187,4 @@ Binary data (Experimental)
 
 Similar to arrays it's useful to use the same vector matching syntax
 to match on binary data. Currently there is only a proof of concept in
-the repository. See [[Advanced Usage] for a longer description.
+the repository. See [[Advanced Usage]] for a longer description.
