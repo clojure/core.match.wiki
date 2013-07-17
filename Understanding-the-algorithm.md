@@ -1,5 +1,5 @@
 core.match employs the algorithm described in Luc Maranget's paper
-[Compiling Pattern Matching to good Decision Trees]((http://www.cs.tufts.edu/~nr/cs257/archive/luc-maranget/jun08.pdf). What
+[Compiling Pattern Matching to good Decision Trees](http://www.cs.tufts.edu/~nr/cs257/archive/luc-maranget/jun08.pdf). What
 follows is a slower paced description of the algorithm.
 
 ## Necessity and Specialization
