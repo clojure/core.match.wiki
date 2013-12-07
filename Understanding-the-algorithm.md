@@ -36,7 +36,7 @@ Fig. 1
 [_ _ _] 5
 ```
 
-For brevity and alignment that we've replaced `true` with `t` and
+For brevity and alignment we've replaced `true` with `t` and
 `false` with `f`. The final line is represented as a line of
 wildcards. Finally we label the columns with the variables (in this
 context we may use the word "occurrence") and the rows.
