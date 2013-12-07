@@ -36,7 +36,7 @@ This is all you need to allow map pattern matching on all
   :else :no-match)
 ```
 
-Note there is no reason to actually extend `java.util.Date` in this way,
+Note that there is no reason to actually extend `java.util.Date` in this way,
 you can get this functionality for free by requiring
 `clojure.core.match.date`.
 
