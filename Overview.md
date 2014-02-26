@@ -128,7 +128,7 @@ It's simple to extend match to support primitive arrays so you can write the fol
           [:black a x [:red b y [:red c z d]]])] (R (B a x b) y (B c z d))))
 ```
 
-See <code>match.array</code> for some ideas.
+See <code>clojure.core.match.array</code> for some ideas.
 
 Seq matching
 ----
@@ -255,7 +255,7 @@ By extending Java types to IMatchLookup, Java types can participate in map patte
 ;; => [:a1 10]
 ```
 
-The above is a bit tedious to write so <code>match.java</code> supplies a <code>bean-match</code> macro that can be used as follows:
+The above is a bit tedious to write so <code>clojure.core.match.java</code> supplies a <code>bean-match</code> macro that can be used as follows:
 
 ```clojure
 (bean-match java.awt.Color)
