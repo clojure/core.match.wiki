@@ -1,11 +1,11 @@
 Match makes it simple to pattern match any Java object.
 
-Simply extend a type to match.core/IMatchLookup and implement `val-at*`.
+Simply extend a type to match.core/IMatchLookup and implement `val-at`.
 
 ```clojure
 (extend-type java.util.Date
   IMatchLookup
-  (val-at* [this k not-found]
+  (val-at [this k not-found]
     (case k
       :year    (.getYear this)
       :month   (.getMonth this)
@@ -32,7 +32,7 @@ match.perf=> (match [(java.util.Date. 2010 10 1 12 30)]
 ```clojure
 (extend-type java.awt.Color
   IMatchLookup
-  (val-at* [this k not-found]
+  (val-at [this k not-found]
     (get (bean this) k not-found)))
 ```
 
