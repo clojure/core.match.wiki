@@ -357,9 +357,9 @@ pseudo-patterns.
 
 It may not be immediately apparent but function application patterns
 are also best implemented as pseudo-patterns. Function application
-patterns work by taking an occurence, applying a function to it and
+patterns work by taking an occurrence, applying a function to it and
 pattern matching on the *result* of that function application. The
-insight is that the function application *introduces* a new occurence.
+insight is that the function application *introduces* a new occurrence.
 
 Consider the following pattern matrix:
 
@@ -375,7 +375,7 @@ Fig. 16
 The first pattern will increment `n` and pattern match the result. The
 second will decrement and do the same.
 
-The insight is that we must introduce an occurence in order to pattern match
+The insight is that we must introduce an occurrence in order to pattern match
 the result and we replace the original function application with a wildcard:
 
 ```
