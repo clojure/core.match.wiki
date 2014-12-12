@@ -376,7 +376,7 @@ The first pattern will increment `n` and pattern match the result. The
 second will decrement and do the same.
 
 The insight is that we must introduce an occurrence in order to pattern match
-the result and we replace the original function application with a wildcard:
+the result and we replace the original function application pattern with a wildcard:
 
 ```
 Fig. 17
