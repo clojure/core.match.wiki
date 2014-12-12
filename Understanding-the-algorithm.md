@@ -300,3 +300,91 @@ We now have a pattern matrix that can be optimized by Maranget's
 procedure. In core.match the existential patterns for the keys
 scores lower than real constructor patterns, thus `x_b` will be the
 next *necessary* column.
+
+## Pseudo-patterns
+
+As alluded in section 4 in the original paper or-patterns are not
+really patterns - they simply introduce rows. Prior to real pattern
+matrix specialization the top left pattern is tested to see if it is
+a pseudo-pattern. If it is a pseudo-pattern the matrix is specialized
+by it. However, pseudo-patterns are generally *erased* so no actual
+source will ever be generated for them.
+
+### or-patterns
+
+Consider the following pattern matrix:
+
+```
+Fig. 13
+
+     x         y
+---------------------
+[_         (:or 1 2)] 1
+[(:or 3 4) _        ] 2
+
+```
+
+`y` will be chosen and the matrix reordered:
+
+```
+Fig. 14
+
+     y         x
+---------------------
+[(:or 1 2)     _    ] 1
+[    _     (:or 3 4)] 2
+
+```
+
+Before actually specialization we expand the pseudo-patterns:
+
+```
+Fig. 15
+
+     y         x
+---------------------
+[    1         _    ] 1
+[    2         _    ] 1
+[    _     (:or 3 4)] 2
+
+```
+
+Note that we did not attempt to expand all the or-patterns at
+once. This is important as or-patterns may appear in other
+pseudo-patterns.
+
+### function application patterns
+
+It may not be immediately apparent but function application patterns
+are also best implemented as pseudo-patterns. Function application
+patterns work by taking an occurence, applying a function to it and
+pattern matching on the *result* of that function application. The
+insight is that the function application *introduces* a new occurence.
+
+Consider the following pattern matrix:
+
+```
+Fig. 16
+
+       n
+---------------
+[ (1 :<< inc) ] 1
+[ (2 :<< dec) ] 2
+```
+
+The first pattern will increment `n` and pattern match the result. The
+second will decrement and do the same.
+
+The insight is that we must introduce an occurence in order to pattern match
+the result and we replace the original function application with a wildcard:
+
+```
+Fig. 17
+
+  app_n (inc n)       n
+-----------------------------
+[      1              _     ] 1
+[      _        (2 :<< dec) ] 2
+```
+
+Maranget's algorithm may now proceed as usual.
