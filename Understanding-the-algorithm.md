@@ -336,7 +336,7 @@ Fig. 14
 
 ```
 
-Before actually specialization we expand the pseudo-patterns:
+Before actual specialization we expand the pseudo-patterns:
 
 ```
 Fig. 15
