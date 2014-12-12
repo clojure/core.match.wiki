@@ -213,7 +213,12 @@ particular value, but whether the value to be tested is a vector of a
 certain size.
 
 `v` in this case is already the *necessary* column so no swapping is
-required. The *specialized* matrix will look like this:
+required. The *specialized* matrix will look like `Fig. 9`.  Notice
+that we've introduced new occurrences `v_0`, `v_1`, and `v_2` for each
+element of the vector pattern. These new occurences are associated
+with a binding expression so that they will be properly bound to the
+correct value in the vector. For example `v_0` will be bound via
+`(nth v 0)`.
 
 ```
 Fig. 9
@@ -275,7 +280,10 @@ Fig. 11
 [ _              ] 4
 ```
 
-If we *specialize* this matrix on the map pattern we will get the following:
+If we *specialize* this matrix on the map pattern we will get
+`Fig. 12`. As with vector patterns we introduce new occurrences which
+will be bound to corresponding values in the original occurrence. Maps
+are unordered so we must sort the keys.
 
 ```
 Fig. 12
