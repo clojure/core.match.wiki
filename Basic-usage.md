@@ -175,6 +175,21 @@ core.match supports arbitrary guards on patterns:
   :else :a4)
 ```
 
+Function application
+---
+
+core.match supports pattern matching on the result of function applications
+
+```clj
+(match [n]
+  [(1 :<< inc)] :one
+  [(2 :<< dec)] :two
+  :else :no-match)
+```
+
+The right hand side is the function to apply, the left hand side is any valid
+pattern.
+
 Arrays (Experimental)
 ---
 
