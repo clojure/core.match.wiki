@@ -153,9 +153,7 @@ tree and should return `1`.
   size issue, particularly under the JVM where there are method size
   limits. core.match on the JVM backtracks via preallocated exceptions
   as these will get optimized into long jumps. This allows defaults to
-  be shared without carrying them forward. For ClojureScript we do
-  carry them forward as using exception for backtracking is expensive
-  in JavaScript.
+  be shared without carrying them forward.
 
 ## The Decision Tree
 
