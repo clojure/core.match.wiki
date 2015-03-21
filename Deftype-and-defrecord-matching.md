@@ -1,5 +1,5 @@
 Being able to match directly on deftype and defrecords seems
-useful. We have lot more information than we do in the case of
+useful. We have a lot more information than we do in the case of
 primitive Java arrays - we have type information and via reflection we
 can get the field names, deftype and defrecord both have
 positional constructors.
