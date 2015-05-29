@@ -175,6 +175,16 @@ core.match supports arbitrary guards on patterns:
   :else :a4)
 ```
 
+Nesting
+---
+
+It is possible to match on nested maps:
+
+```clj
+(match [{:a {:b :c}}]
+  [{:a {:b nested-arg}}] nested-arg)
+```
+
 Function application
 ---
 
