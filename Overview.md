@@ -161,7 +161,7 @@ Map matching
 (let [x {:a 1 :b 1}]
    (match [x]
      [{:a _ :b 2}] :a0
-     [{:a 1 :c _}] :a1
+     [{:a 1 :b _}] :a1
      [{:c 3 :d _ :e 4}] :a2))
 ;; => :a1
 ```
