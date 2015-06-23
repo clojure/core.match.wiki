@@ -170,11 +170,52 @@ Map matching
 You can constrain map matching so that only maps with the exact key set will match:
 
 ```clojure
-(match [x]
-  [({:a _ :b 2} :only [:a :b])] :a0
-  [{:a 1 :c c}] :a1
-  [{:c 3 :d d :e 4}] :a2)
+(let [x {:a 1 :b 2}]
+  (match [x]
+    [({:a _ :b 2} :only [:a :b])] :a0
+    [{:a 1 :c c}] :a1
+    [{:c 3 :d d :e 4}] :a2))
+;=> :a0
 ```
+
+This will return `:a0`. Note that if you specify a key but you don't
+care about its value, you are asserting that the key must at least be
+present. For example:
+
+```clj
+(let [x {:a 1 :b 1}]
+  (match [x]
+    [{:c _}] :a0
+    :else :no-match))
+:=> :no-match
+
+It's also useful to specify that some map has *only* a set of
+specified keys, this can be accomplished with the `:only` map pattern
+modifier:
+
+```clj
+(let [x {:a 1 :b 2}]
+  (match [x]
+    [({:a _ :b 2} :only [:a :b])] :a0
+    [{:a 1 :c _}] :a1
+    [{:c 3 :d _ :e 4}] :a2
+    :else nil))
+:=> :a0
+```
+
+This will return `:a0` however the following:
+
+```clj
+(let [x {:a 1 :b 2 :c 3}]
+  (match [x]
+    [({:a _ :b 2} :only [:a :b])] :a0
+    [{:a 1 :c _}] :a1
+    [{:c 3 :d _ :e 4}] :a2
+    :else nil))
+;=> :a1
+```
+
+Will return `:a1`.
 
 Special Syntax
 ----
