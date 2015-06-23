@@ -22,6 +22,7 @@ might find in popular functional programming languages.
     [_     _     false] 3
     [_     _     true ] 4
     :else 5))
+;=> 4
 ```
 
 We've formatted it to make the clauses a bit more clear. Obviously
