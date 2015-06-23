@@ -11,6 +11,7 @@ For example the following pattern:
      [false true _ ] 2
      [_ _ false] 3
      [_ _ true] 4))
+;=> 4
 ```
 
 expands into something similar to the following:
@@ -49,7 +50,7 @@ Matching literals
      [false true _ ] 2
      [_ _ false] 3
      [_ _ true] 4))
-;; => 4
+;=> 4
 ```
 
 Wherever you would use a wildcard you can use a binding:
@@ -59,7 +60,7 @@ Wherever you would use a wildcard you can use a binding:
   (match [x y z]
      [1 2 b] [:a0 b]
      [a 2 4] [:a1 a]))
-;; => [:a0 4]
+;=> [:a0 4]
 ```
 
 Local scope and Symbols
@@ -72,7 +73,7 @@ A symbol pattern can represent one of three behaviours:
 ```clojure
 (match [['my-sym]]
   [['my-sym]] :success)  ;; Branch is chosen because (= 'my-sym 'my-sym)
-;; => :success
+;=> :success
 ```
 
 * Match the value of an existing local binding.
@@ -81,7 +82,7 @@ A symbol pattern can represent one of three behaviours:
 (let [a (+ 1 2)]
   (match [[3]]
     [[a]] a))  ;; 3 matches against the value of `a`, local binding is preserved
-;; => 3
+;=> 3
 ```
 
 * Create a "named" wildcard pattern that creates a binding of the given name to the right of the pattern row.
@@ -89,7 +90,7 @@ A symbol pattern can represent one of three behaviours:
 ```clojure
 (match [['my-sym]]
   [[a]] a) ;; a is a wildcard, here bound to 'my-sym on the right of the pattern row
-;; => 'my-sym
+;=> my-sym
 ```
 
 Vector matching
@@ -103,7 +104,7 @@ Vector patterns support pattern matching any data type that supports the notion 
     [[1 1 1]] :a0
     [[1 2 1]] :a1
     [[1 2 _]] :a2))
-;; => :a2
+;=> :a2
 ```
 
 Vector patterns also support the familiar rest syntax from destructuring.
@@ -114,7 +115,7 @@ Vector patterns also support the familiar rest syntax from destructuring.
     [[1 1 3]] :a0
     [[2 & r]] :a1
     [[3 & r]] :a2))
-;; => :a2
+;=> :a2
 ```
 
 It's simple to extend match to support primitive arrays so you can write the following:
@@ -141,7 +142,7 @@ Seq patterns are optimized for working with sequences.
      [([1] :seq)]   :a0
      [([1 2] :seq)] :a1
      [([1 2 nil nil nil] :seq)] :a2))
-;; => :a2
+;=> :a2
 ```
 
 Seq patterns also support the familiar rest syntax from destructuring.
@@ -151,7 +152,7 @@ Seq patterns also support the familiar rest syntax from destructuring.
   (match [x]
     [([1] :seq)] :a0
     [([_ 2 & ([a & b] :seq)] :seq)] [:a1 a b]))
-;; => [:a1 3 '(4)]
+;=> [:a1 3 (4)]
 ```
 
 Map matching
@@ -163,7 +164,7 @@ Map matching
      [{:a _ :b 2}] :a0
      [{:a 1 :b _}] :a1
      [{:c 3 :d _ :e 4}] :a2))
-;; => :a1
+;=> :a1
 ```
 
 You can constrain map matching so that only maps with the exact key set will match:
@@ -189,17 +190,17 @@ Or Patterns
 Or patterns are supported anywhere you would use a pattern:
 
 ```clojure
-(let [x '(1 2 3)]
+(let [x [1 2 3]]
   (match [x]
     [[1 (:or 3 4) 3]] :a0
     [[1 (:or 2 3) 3]] :a1))
-;; => :a1
+;=> :a1
     
 (let [x {:a 3}]
   (match [x]
     [{:a (:or 1 2)}] :a0
     [{:a (:or 3 4)}] :a1))
-;; => :a1
+;=> :a1
 ```
 
 Guards
@@ -208,11 +209,12 @@ Guards
 Guards are simple boolean tests. You can specify them like so:
 
 ```clojure
-(let [y '(2 3 4 5)]
+(defn div3? [x] (zero? (rem x 3)))
+(let [y [2 3 4 5]]
   (match [y]
     [[_ (a :guard even?) _ _]] :a0
     [[_ (b :guard [odd? div3?]) _ _]] :a1))
-;; => :a1
+;=> :a1
 ```
 
 Please note that neither inline function expressions <code>(fn ...)</code> nor
@@ -228,7 +230,7 @@ Sometimes you'd like capture a part of the match with a binding:
   (match [v]
     [[[3 1]]] :a0
     [[([1 a] :as b)]] [:a1 a b]))
-;; => [:a1 2 [1 2]]
+;=> [:a1 2 [1 2]]
 ```
 
 Java Interop
@@ -252,7 +254,7 @@ By extending Java types to IMatchLookup, Java types can participate in map patte
   (match [d]
     [{:year 2009 :month a}] [:a0 a]
     [{:year (:or 2010 2011) :month b}] [:a1 b]))
-;; => [:a1 10]
+;=> [:a1 10]
 ```
 
 The above is a bit tedious to write so <code>clojure.core.match.java</code> supplies a <code>bean-match</code> macro that can be used as follows:
@@ -275,7 +277,7 @@ For example, this syntax is illegal:
 ```clojure
 (let [v 1]
   (match [v]
-    ([1] :as w) :a0) ;; Illegal! [1] is a pattern row, not a pattern.
+    ([1] :as w) :a0))  ; Illegal! [1] is a pattern row, not a pattern.
 ```
 
 Matching single variables
