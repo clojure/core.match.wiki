@@ -13,6 +13,7 @@ The simplest thing you can do is match literals:
     [_ _ false] 3
     [_ _ true] 4
     :else 5))
+;=> 4
 ```
 
 Note that the only clause that matches the values of the local
@@ -27,6 +28,7 @@ When matching on a single variable you may omit the brackets:
     true 1
     false 2
     :else 5))
+;=> 1
 ```
 
 Binding
@@ -40,6 +42,7 @@ You may match values and give them names for later use:
     [1 b] b
     [a 2] a
    :else nil))
+;=> 2
 ```
 
 This may seem pointless here but in complex patterns this feature
@@ -57,6 +60,7 @@ You may match sequences by using the sequence matching facility:
     [([1 2] :seq)] :a1
     [([1 2 nil nil nil] :seq)] :a2
     :else nil))
+;=> :a2
 ```
 
 Note this works on all `ISeqs` as well as `Sequential` types.
@@ -75,6 +79,7 @@ at earlier values - random access:
     [[1 1 3]] :a1
     [[1 2 3]] :a2
     :else :a3))
+;=> :a2
 ```
 
 core.match will optimize this case and test the third column first.
@@ -92,6 +97,7 @@ collection.
     [([1] :seq)] :a0
     [([1 & r] :seq)] [:a1 r]
     :else nil))
+;=> [:a1 (2)]
 ```
 
 Map patterns
@@ -106,6 +112,7 @@ core.match supports matching maps. Here is a simple example:
     [{:a 1 :b 1}] :a1
     [{:c 3 :d _ :e 4}] :a2
     :else nil))
+;=> :a1
 ```
 
 This will return `:a1`. Note that if you specify a key but you don't
@@ -117,6 +124,7 @@ present. For example:
   (match [x]
     [{:c _}] :a0
     :else :no-match))
+:=> :no-match
 ```
 
 will return `:no-match` since the map does not have the key `:c`.
@@ -132,6 +140,7 @@ modifier:
     [{:a 1 :c _}] :a1
     [{:c 3 :d _ :e 4}] :a2
     :else nil))
+:=> :a0
 ```
 
 This will return `:a0` however the following:
@@ -143,6 +152,7 @@ This will return `:a0` however the following:
     [{:a 1 :c _}] :a1
     [{:c 3 :d _ :e 4}] :a2
     :else nil))
+;=> :a1
 ```
 
 Will return `:a1`.
@@ -159,6 +169,7 @@ alternatives.
     [(:or 1 2 3) _ _] :a0
     [4 (:or 5 6 7) _] :a1
     :else nil))
+;=> :a1
 ```
 
 This is much more succinct that having to define six separate clauses.
@@ -173,6 +184,7 @@ core.match supports arbitrary guards on patterns:
   [(_ :guard #(odd? %)) (_ :guard odd?)] :a1
   [(_ :guard #(odd? %)) _] :a2
   :else :a4)
+:=> :a2
 ```
 
 Nesting
@@ -183,6 +195,7 @@ It is possible to match on nested maps:
 ```clj
 (match [{:a {:b :c}}]
   [{:a {:b nested-arg}}] nested-arg)
+;=> :c
 ```
 
 Function application
@@ -191,10 +204,12 @@ Function application
 core.match supports pattern matching on the result of function applications
 
 ```clj
-(match [n]
-  [(1 :<< inc)] :one
-  [(2 :<< dec)] :two
-  :else :no-match)
+(let [n 0]
+  (match [n]
+    [(1 :<< inc)] :one
+    [(2 :<< dec)] :two
+    :else :no-match))
+;=> :one
 ```
 
 The right hand side is the function to apply, the left hand side is any valid
