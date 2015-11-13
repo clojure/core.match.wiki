@@ -1,6 +1,6 @@
-core.match adds sophisticated pattern matching support to the Clojure
+`core.match` adds sophisticated pattern matching support to the Clojure
 programming language. Currently two implementations are fully
-supported - Clojure on the JVM, and ClojureScript. Because core.match
+supported - Clojure on the JVM, and ClojureScript. Because `core.match`
 is implemented purely via macros it should be trivial to get up
 and running on other Clojure implementations.
 
@@ -28,7 +28,7 @@ might find in popular functional programming languages.
 We've formatted it to make the clauses a bit more clear. Obviously
 this expression will return `4`.
 
-core.match supports matching sequential types, vectors types, map
+`core.match` supports matching sequential types, vectors types, map
 types, and POJOs. It supports matching on local variables, and
 features both or patterns and guard patterns. It also has experimental
 support for matching on concrete Java arrays as well as binary data.
