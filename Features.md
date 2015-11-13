@@ -5,8 +5,8 @@ is implemented purely via macros it should be trivial to get up
 and running on other Clojure implementations.
 
 Unlike pattern matching found in most functional programming languages
-core.match does not promote matching on concrete types. Instead
-core.match matches on abstract interfaces / protocols -
+`core.match` does not promote matching on concrete types. Instead
+`core.match` matches on abstract interfaces / protocols -
 `IPersistentVector`, `ILookup`, `Sequential` and so on.
 
 Here is a simple pattern match not much different from what you
