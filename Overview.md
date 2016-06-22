@@ -230,7 +230,8 @@ To match a list, consider using the `:seq` syntax mentioned above, eg:
 (let [val '(:a)] 
   (match [val]
          [([:a] :seq)] "A"
-         [([:b] :seq)] "B"))```
+         [([:b] :seq)] "B"))
+```
 
 Or Patterns
 ----
