@@ -224,6 +224,8 @@ The list syntax `()` is reserved for special uses. It does *not* match a literal
 
 Or Patterns, Guards and As Patterns use this syntax.
 
+To match a list, consider using the `:seq` syntax mentioned above, eg:
+
 
 Or Patterns
 ----
