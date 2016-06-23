@@ -18,10 +18,10 @@ Simply extend a type to match.core/IMatchLookup and implement `val-at`.
 We can now pattern match the Java Object as if it was any other map.
 
 ```clojure
-match.perf=> (match [(java.util.Date. 2010 10 1 12 30)]
-                    [{:year 2009 :month a}] a
-                    [{:year (2010 | 2011) :month b}] b
-                    :else :wrong)
+match.perf=> (matchm [(java.util.Date. 2010 10 1 12 30)]
+                     [{:year 2009 :month a}] a
+                     [{:year (2010 | 2011) :month b}] b
+                     :else :wrong)
 10
 ```
 
