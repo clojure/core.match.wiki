@@ -30,10 +30,10 @@ This is all you need to allow map pattern matching on all
 `java.util.Date` instances.
 
 ```clj
-(match [(java.util.Date. 2010 10 1 12 30)]
-  [{:year 2009 :month a}] a
-  [{:year (:or 2010 2011) :month b}] b
-  :else :no-match)
+(matchm [(java.util.Date. 2010 10 1 12 30)]
+   [{:year 2009 :month a}] a
+   [{:year (:or 2010 2011) :month b}] b
+   :else :no-match)
 ```
 
 Note that there is no reason to actually extend `java.util.Date` in this way,
