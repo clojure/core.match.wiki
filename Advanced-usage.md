@@ -44,6 +44,8 @@ you can get this functionality for free by requiring
 Extending pattern matching
 ---
 
+_Notice: this example is out of date. Please see the regex example in the tests_
+
 Participating in pattern matching is extremely powerful but some use
 cases may require that you need to actually extend the pattern
 matching language itself. Imagine that you wanted to allow regular
