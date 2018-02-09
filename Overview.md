@@ -188,6 +188,7 @@ present. For example:
     [{:c _}] :a0
     :else :no-match))
 :=> :no-match
+```
 
 It's also useful to specify that some map has *only* a set of
 specified keys, this can be accomplished with the `:only` map pattern
