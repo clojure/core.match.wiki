@@ -221,19 +221,11 @@ Locals
 Normally core.match will bind values to symbols, however it first tries to match against locals.
 
 ```clojure
-(require '[datascript.parser :refer [parse-query]])
-(import (datascript.parser FindRel FindColl FindTuple FindScalar Variable Aggregate Pull))
-(def q '[:find [?e ...] :where [?e :db/ident]])
-(let [FindColl FindColl
-      FindScalar FindScalar
-      FindRel FindRel
-      FindTuple FindTuple]
-  (match [(type (:qfind (parse-query q)))]    ; a java.lang.Class
-    [FindRel] :rel
-    [FindColl] :coll
-    [FindScalar] :scalar
-    [FindTuple] :tuple))
-; => :coll
+(let [String String
+      Long Long]
+  (match [(type 1)]    ; a java.lang.Class
+         [Long] :long
+         [String] :string))
 ```
 
 Arrays (Experimental)
