@@ -215,6 +215,27 @@ core.match supports pattern matching on the result of function applications
 The right hand side is the function to apply, the left hand side is any valid
 pattern.
 
+Locals
+---
+
+Normally core.match will bind values to symbols, however it first tries to match against locals.
+
+```
+(require '[datascript.parser :refer [parse-query]])
+(import (datascript.parser FindRel FindColl FindTuple FindScalar Variable Aggregate Pull))
+(def q '[:find [?e ...] :where [?e :db/ident]])
+(let [FindColl FindColl
+      FindScalar FindScalar
+      FindRel FindRel
+      FindTuple FindTuple]
+  (match [(type (:qfind (parse-query q)))]
+    [FindRel] :rel
+    [FindColl] :coll
+    [FindScalar] :scalar
+    [FindTuple] :tuple))
+; => :coll
+```
+
 Arrays (Experimental)
 ---
 
