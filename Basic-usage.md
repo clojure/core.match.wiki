@@ -220,7 +220,7 @@ Locals
 
 Normally core.match will bind values to symbols, however it first tries to match against locals.
 
-```
+```clojure
 (require '[datascript.parser :refer [parse-query]])
 (import (datascript.parser FindRel FindColl FindTuple FindScalar Variable Aggregate Pull))
 (def q '[:find [?e ...] :where [?e :db/ident]])
@@ -228,7 +228,7 @@ Normally core.match will bind values to symbols, however it first tries to match
       FindScalar FindScalar
       FindRel FindRel
       FindTuple FindTuple]
-  (match [(type (:qfind (parse-query q)))]
+  (match [(type (:qfind (parse-query q)))]    ; a java.lang.Class
     [FindRel] :rel
     [FindColl] :coll
     [FindScalar] :scalar
