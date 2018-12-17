@@ -230,8 +230,8 @@ To match a list, consider using the `:seq` syntax mentioned above, eg:
 ```clojure
 (let [val '(:a)] 
   (match [val]
-         [([:a] :seq)] "A"
-         [([:b] :seq)] "B"))
+    [([:a] :seq)] "A"
+    [([:b] :seq)] "B"))
 ```
 
 Or Patterns
