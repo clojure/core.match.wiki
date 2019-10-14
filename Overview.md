@@ -267,6 +267,17 @@ Guards are simple boolean tests. You can specify them like so:
 ;=> :a1
 ```
 
+Or in maps, where the guard predicate is invoked with the map:
+
+```clojure
+(let [y {:a 5 :b 9 :c 0}]
+  (match [y]
+    [{:a _ :b 2}] :a0
+    [({:a 5 :b _} :guard [(comp odd? :b) (comp div3? :b)])] :a1
+    [({:a 5 :b _} :guard #(= 0 (:c %)))] :a2))
+=> :a1
+```
+
 As Patterns
 ----
 
